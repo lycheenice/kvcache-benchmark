@@ -18,6 +18,7 @@ Usage:
 import argparse
 import asyncio
 import json
+import os
 import re
 import sys
 import time
@@ -223,6 +224,7 @@ async def send_request(
     max_tokens: int,
     timeout: int,
     save_content: bool,
+    api_key: str | None,
 ) -> RequestMetric:
     """Send a non-streaming chat completion request."""
     url = f"{endpoint.rstrip('/')}/chat/completions"
@@ -232,12 +234,15 @@ async def send_request(
         "max_tokens": max_tokens,
         "stream": False,
     }
+    headers = {}
+    if api_key:
+        headers["Authorization"] = f"Bearer {api_key}"
 
     t_start = time.monotonic()
 
     try:
         timeout_obj = aiohttp.ClientTimeout(total=timeout)
-        async with session.post(url, json=payload, timeout=timeout_obj) as resp:
+        async with session.post(url, json=payload, headers=headers, timeout=timeout_obj) as resp:
             body = await resp.json()
             elapsed = (time.monotonic() - t_start) * 1000
 
@@ -307,6 +312,7 @@ async def run_trial(
     max_tokens: int,
     timeout: int,
     save_content: bool,
+    api_key: str | None,
     metrics: MetricsAccumulator,
     pbar: tqdm | None,
     verbose: bool,
@@ -325,7 +331,7 @@ async def run_trial(
 
             metric = await send_request(
                 session, endpoint, model, list(history),
-                max_tokens, timeout, save_content,
+                max_tokens, timeout, save_content, api_key,
             )
 
             metric.trial_idx = trial_idx
@@ -362,6 +368,7 @@ async def run(
     max_tokens: int,
     timeout: int,
     save_content: bool,
+    api_key: str | None,
     prom_url: str | None,
     verbose: bool,
 ) -> MetricsAccumulator:
@@ -399,7 +406,8 @@ async def run(
 
         tasks = [
             run_trial(session, i, msgs, sem, endpoint, model,
-                      max_tokens, timeout, save_content, metrics, pbar, verbose)
+                      max_tokens, timeout, save_content, api_key,
+                      metrics, pbar, verbose)
             for i, msgs in enumerate(trials)
         ]
         await asyncio.gather(*tasks, return_exceptions=True)
@@ -636,12 +644,20 @@ Examples:
         "--verbose", action="store_true",
         help="Print per-request metrics to stderr in real-time",
     )
+    parser.add_argument(
+        "--api-key", default=None,
+        help="API key for Authorization header. "
+             "Defaults to DEEPSEEK_API_KEY or OPENAI_API_KEY env var.",
+    )
 
     args = parser.parse_args()
 
     if not Path(args.dataset).exists():
         print(f"Dataset not found: {args.dataset}", file=sys.stderr)
         sys.exit(1)
+
+    # Resolve API key: explicit arg > env vars
+    api_key = args.api_key or os.environ.get("DEEPSEEK_API_KEY") or os.environ.get("OPENAI_API_KEY")
 
     metrics = asyncio.run(run(
         dataset=args.dataset,
@@ -653,6 +669,7 @@ Examples:
         max_tokens=args.max_tokens,
         timeout=args.timeout,
         save_content=args.save_content,
+        api_key=api_key,
         prom_url=args.prometheus,
         verbose=args.verbose,
     ))
