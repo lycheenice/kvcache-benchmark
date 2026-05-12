@@ -313,21 +313,39 @@ async def run_trial(
     timeout: int,
     save_content: bool,
     api_key: str | None,
+    live_context: bool,
     metrics: MetricsAccumulator,
     pbar: tqdm | None,
     verbose: bool,
 ) -> None:
     """Replay one trial: acquire trial-level concurrency slot, then run all turns
-    sequentially. Preserves intra-trial KV cache locality."""
+    sequentially. Preserves intra-trial KV cache locality.
+
+    In live-context mode, each API response content replaces the trace's
+    assistant placeholder for subsequent turns. This matches real agent
+    behavior: the model's actual output becomes part of the next prompt prefix,
+    enabling realistic KV cache reuse.
+
+    In default (trace) mode, the original trace assistant content is used as-is,
+    giving deterministic, reproducible prompts but underestimating cache hits
+    (the placeholder text doesn't match what the server cached from the previous
+    turn's actual output).
+    """
     async with sem:
         history: list[dict] = []
         turn_idx = 0
+        skip_assistant = False  # set True after we inject API response
 
         for msg in messages:
-            history.append(msg)
-
-            if msg["role"] != "user":
+            if msg["role"] == "assistant":
+                if live_context and skip_assistant:
+                    skip_assistant = False
+                    continue  # skip trace placeholder, API response already in history
+                history.append(msg)
                 continue
+
+            # user turn
+            history.append(msg)
 
             metric = await send_request(
                 session, endpoint, model, list(history),
@@ -339,8 +357,16 @@ async def run_trial(
             metrics.add(metric)
             turn_idx += 1
 
+            # In live mode, inject API response as the assistant reply for the
+            # next turn's prefix. This is what real agents do: the model output
+            # becomes part of subsequent conversation context.
+            if live_context and metric.status == "success" and metric.output_content:
+                history.append({"role": "assistant", "content": metric.output_content})
+                skip_assistant = True
+
             if verbose:
-                print(f"[trial={trial_idx} turn={turn_idx}] "
+                tag = "live" if live_context else "trace"
+                print(f"[trial={trial_idx} turn={turn_idx}] [{tag}] "
                       f"cache={metric.cache_hit_rate*100:.1f}% "
                       f"prompt={metric.prompt_tokens} cached={metric.cached_tokens} "
                       f"lat={metric.latency_ms/1000:.1f}s",
@@ -369,6 +395,7 @@ async def run(
     timeout: int,
     save_content: bool,
     api_key: str | None,
+    live_context: bool,
     prom_url: str | None,
     verbose: bool,
 ) -> MetricsAccumulator:
@@ -383,6 +410,8 @@ async def run(
           f"Max tokens/req: {max_tokens}  Timeout: {timeout}s")
     if save_content:
         print(f"Content:   saving input messages + output text")
+    if live_context:
+        print(f"Mode:      live-context (API output replaces trace placeholders)")
     print()
 
     sem = asyncio.Semaphore(concurrency)
@@ -407,7 +436,7 @@ async def run(
         tasks = [
             run_trial(session, i, msgs, sem, endpoint, model,
                       max_tokens, timeout, save_content, api_key,
-                      metrics, pbar, verbose)
+                      live_context, metrics, pbar, verbose)
             for i, msgs in enumerate(trials)
         ]
         await asyncio.gather(*tasks, return_exceptions=True)
@@ -649,6 +678,12 @@ Examples:
         help="API key for Authorization header. "
              "Defaults to DEEPSEEK_API_KEY or OPENAI_API_KEY env var.",
     )
+    parser.add_argument(
+        "--live-context", action="store_true",
+        help="Use API response content as the next turn's assistant message, "
+             "instead of the trace's placeholder. This matches real agent "
+             "behavior and gives realistic KV cache reuse within a trial.",
+    )
 
     args = parser.parse_args()
 
@@ -670,6 +705,7 @@ Examples:
         timeout=args.timeout,
         save_content=args.save_content,
         api_key=api_key,
+        live_context=args.live_context,
         prom_url=args.prometheus,
         verbose=args.verbose,
     ))
