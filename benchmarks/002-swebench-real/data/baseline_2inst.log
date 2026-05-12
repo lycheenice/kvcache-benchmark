@@ -1,0 +1,253 @@
+09-05-2026 16:01:49 [INFO] - Namespace(input_file='/home/lychee/mycode/vllm_mooncake/benchmarks/002-swebench-real/data/swebench_40k_50trials.json', output_file=None, seed=0, model='/mnt/afs/models/Qwen/Qwen3-8B', served_model_name=None, url='http://127.0.0.1:8190', num_clients=10, max_active_conversations=10, max_num_requests=None, warmup_step=False, max_turns=None, no_early_stop=False, limit_max_tokens=512, limit_min_tokens=256, request_rate=0, max_retries=0, conversation_sampling=<ConversationSampling.ROUND_ROBIN: 'round_robin'>, verify_output=False, request_timeout_sec=300, no_stream=False, excel_output=False, stats_json_output='/home/lychee/mycode/vllm_mooncake/benchmarks/002-swebench-real/data/baseline_2inst_stats.json', verbose=False, print_content=False, warmup_percentages='0%')
+09-05-2026 16:01:49 [INFO] - [92mInput parameters:[0m
+09-05-2026 16:01:49 [INFO] - url=http://127.0.0.1:8190
+09-05-2026 16:01:49 [INFO] - model=/mnt/afs/models/Qwen/Qwen3-8B
+09-05-2026 16:01:49 [INFO] - num_clients=10
+09-05-2026 16:01:49 [INFO] - Warmup percentages (percentage of samples): [0.0]
+09-05-2026 16:01:49 [INFO] - Loading tokenizer
+09-05-2026 16:01:50 [INFO] - [94mCollecting information from server: http://127.0.0.1:8190[0m
+09-05-2026 16:01:50 [INFO] - [94mServer version: {"version":"0.1.dev1+ge444f6278"}[0m
+09-05-2026 16:01:50 [INFO] - [94mModels:[0m
+09-05-2026 16:01:50 [INFO] - [94m	model_id='/mnt/afs/models/Qwen/Qwen3-8B', max_model_len=40960[0m
+09-05-2026 16:01:50 [INFO] - Reading input file: /home/lychee/mycode/vllm_mooncake/benchmarks/002-swebench-real/data/swebench_40k_50trials.json
+09-05-2026 16:01:50 [INFO] - Found 50 items in the input file
+09-05-2026 16:01:50 [INFO] - Using 50 unique conversations (IDs)
+09-05-2026 16:01:50 [INFO] - [92mStarting 10 clients[0m
+----------------------------------------------------------------------------------------------------
+[93mConversations statistics:[0m
+----------------------------------------------------------------------------------------------------
+           count   mean       std   min  ...    99%   99.9%   99.99%   max
+num_turns   50.0  32.88  8.390082  24.0  ...  59.02  59.902  59.9902  60.0
+
+[1 rows x 12 columns]
+----------------------------------------------------------------------------------------------------
+09-05-2026 16:01:50 [INFO] - [96mStarted client 0: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 16:01:50 [INFO] - [96mStarted client 1: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 16:01:50 [INFO] - [96mStarted client 2: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 16:01:50 [INFO] - [96mStarted client 3: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 16:01:50 [INFO] - [96mStarted client 4: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 16:01:50 [INFO] - [96mStarted client 5: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 16:01:50 [INFO] - [96mStarted client 6: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 16:01:50 [INFO] - [96mStarted client 7: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 16:01:50 [INFO] - [96mStarted client 8: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 16:01:50 [INFO] - [96mStarted client 9: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 16:03:38 [WARNING] - [93mReceived HTTP status 400 (Bad Request): {"error":{"message":"This model's maximum context length is 40960 tokens. However, you requested 512 output tokens and your prompt contains at least 40449 input tokens, for a total of at least 40961 tokens. Please reduce the length of the input prompt or the number of requested output tokens. (parameter=input_tokens, value=40449)","type":"BadRequestError","param":"input_tokens","code":400}}[0m
+09-05-2026 16:03:38 [WARNING] - [93mClient 5 - Request rejected during conversation ID SWEBENCH_005 (turn: 33)[0m
+09-05-2026 16:03:46 [WARNING] - [93mReceived HTTP status 400 (Bad Request): {"error":{"message":"This model's maximum context length is 40960 tokens. However, you requested 512 output tokens and your prompt contains at least 40449 input tokens, for a total of at least 40961 tokens. Please reduce the length of the input prompt or the number of requested output tokens. (parameter=input_tokens, value=40449)","type":"BadRequestError","param":"input_tokens","code":400}}[0m
+09-05-2026 16:03:46 [WARNING] - [93mClient 9 - Request rejected during conversation ID SWEBENCH_009 (turn: 35)[0m
+09-05-2026 16:03:57 [WARNING] - [93mReceived HTTP status 400 (Bad Request): {"error":{"message":"This model's maximum context length is 40960 tokens. However, you requested 512 output tokens and your prompt contains at least 40449 input tokens, for a total of at least 40961 tokens. Please reduce the length of the input prompt or the number of requested output tokens. (parameter=input_tokens, value=40449)","type":"BadRequestError","param":"input_tokens","code":400}}[0m
+09-05-2026 16:03:57 [WARNING] - [93mClient 7 - Request rejected during conversation ID SWEBENCH_007 (turn: 39)[0m
+09-05-2026 16:04:20 [WARNING] - [93mReceived HTTP status 400 (Bad Request): {"error":{"message":"This model's maximum context length is 40960 tokens. However, you requested 512 output tokens and your prompt contains at least 40449 input tokens, for a total of at least 40961 tokens. Please reduce the length of the input prompt or the number of requested output tokens. (parameter=input_tokens, value=40449)","type":"BadRequestError","param":"input_tokens","code":400}}[0m
+09-05-2026 16:04:20 [WARNING] - [93mClient 4 - Request rejected during conversation ID SWEBENCH_004 (turn: 45)[0m
+09-05-2026 16:04:23 [WARNING] - [93mReceived HTTP status 400 (Bad Request): {"error":{"message":"This model's maximum context length is 40960 tokens. However, you requested 512 output tokens and your prompt contains at least 40449 input tokens, for a total of at least 40961 tokens. Please reduce the length of the input prompt or the number of requested output tokens. (parameter=input_tokens, value=40449)","type":"BadRequestError","param":"input_tokens","code":400}}[0m
+09-05-2026 16:04:23 [WARNING] - [93mClient 2 - Request rejected during conversation ID SWEBENCH_002 (turn: 47)[0m
+09-05-2026 16:04:25 [INFO] - [96mFinished 3 out of 50 conversations (6%), 0 out of 10 clients finished, collected 226 measurements, runtime 154.814 sec[0m
+09-05-2026 16:04:25 [INFO] - [96mEstimated req/sec 1.46, estimated runtime left 2425.424 sec[0m
+09-05-2026 16:04:25 [INFO] - --------------------------------------------------
+09-05-2026 16:04:25 [INFO] - [moving_avg_ttft_ms       ] avg:   6825.143 (150 samples)
+09-05-2026 16:04:25 [INFO] - [moving_avg_tpot_ms       ] avg:      0.005 (150 samples)
+09-05-2026 16:04:25 [INFO] - [ttft_ms                  ] avg:   6648.577, min:   4066.348, max:   8688.409
+09-05-2026 16:04:25 [INFO] - [tpot_ms                  ] avg:      0.005, min:      0.005, max:      0.009
+09-05-2026 16:04:25 [INFO] - [latency_ms               ] avg:   6651.266, min:   4068.242, max:   8691.170
+09-05-2026 16:04:25 [INFO] - [input_num_turns          ] avg:     19.841, min:      1.000, max:     49.000
+09-05-2026 16:04:25 [INFO] - [input_num_tokens         ] avg:  28282.469, min:  12504.000, max:  43005.000
+09-05-2026 16:04:25 [INFO] - [output_num_tokens        ] avg:    506.894, min:    307.000, max:    512.000
+09-05-2026 16:04:25 [INFO] - --------------------------------------------------
+09-05-2026 16:05:39 [WARNING] - [93mReceived HTTP status 400 (Bad Request): {"error":{"message":"This model's maximum context length is 40960 tokens. However, you requested 512 output tokens and your prompt contains at least 40449 input tokens, for a total of at least 40961 tokens. Please reduce the length of the input prompt or the number of requested output tokens. (parameter=input_tokens, value=40449)","type":"BadRequestError","param":"input_tokens","code":400}}[0m
+09-05-2026 16:05:39 [WARNING] - [93mClient 6 - Request rejected during conversation ID SWEBENCH_014 (turn: 25)[0m
+09-05-2026 16:05:46 [INFO] - [96mFinished 6 out of 50 conversations (12%), 0 out of 10 clients finished, collected 344 measurements, runtime 236.437 sec[0m
+09-05-2026 16:05:46 [INFO] - [96mEstimated req/sec 1.455, estimated runtime left 1733.868 sec[0m
+09-05-2026 16:05:46 [INFO] - --------------------------------------------------
+09-05-2026 16:05:46 [INFO] - [moving_avg_ttft_ms       ] avg:   6831.788 (150 samples)
+09-05-2026 16:05:46 [INFO] - [moving_avg_tpot_ms       ] avg:      0.005 (150 samples)
+09-05-2026 16:05:46 [INFO] - [ttft_ms                  ] avg:   6721.567, min:   3526.683, max:  10366.962
+09-05-2026 16:05:46 [INFO] - [tpot_ms                  ] avg:      0.005, min:      0.005, max:      0.010
+09-05-2026 16:05:46 [INFO] - [latency_ms               ] avg:   6724.282, min:   3528.274, max:  10369.664
+09-05-2026 16:05:46 [INFO] - [input_num_turns          ] avg:     19.384, min:      1.000, max:     59.000
+09-05-2026 16:05:46 [INFO] - [input_num_tokens         ] avg:  28964.584, min:  12504.000, max:  43366.000
+09-05-2026 16:05:46 [INFO] - [output_num_tokens        ] avg:    505.355, min:    298.000, max:    512.000
+09-05-2026 16:05:46 [INFO] - --------------------------------------------------
+09-05-2026 16:05:50 [WARNING] - [93mReceived HTTP status 400 (Bad Request): {"error":{"message":"This model's maximum context length is 40960 tokens. However, you requested 512 output tokens and your prompt contains at least 40449 input tokens, for a total of at least 40961 tokens. Please reduce the length of the input prompt or the number of requested output tokens. (parameter=input_tokens, value=40449)","type":"BadRequestError","param":"input_tokens","code":400}}[0m
+09-05-2026 16:05:50 [WARNING] - [93mClient 8 - Request rejected during conversation ID SWEBENCH_013 (turn: 31)[0m
+09-05-2026 16:06:08 [INFO] - [96mFinished 9 out of 50 conversations (18%), 0 out of 10 clients finished, collected 377 measurements, runtime 258.473 sec[0m
+09-05-2026 16:06:08 [INFO] - [96mEstimated req/sec 1.459, estimated runtime left 1177.49 sec[0m
+09-05-2026 16:06:08 [INFO] - --------------------------------------------------
+09-05-2026 16:06:08 [INFO] - [moving_avg_ttft_ms       ] avg:   6795.205 (150 samples)
+09-05-2026 16:06:08 [INFO] - [moving_avg_tpot_ms       ] avg:      0.006 (150 samples)
+09-05-2026 16:06:08 [INFO] - [ttft_ms                  ] avg:   6710.671, min:   3526.683, max:  10366.962
+09-05-2026 16:06:08 [INFO] - [tpot_ms                  ] avg:      0.005, min:      0.005, max:      0.010
+09-05-2026 16:06:08 [INFO] - [latency_ms               ] avg:   6713.383, min:   3528.274, max:  10369.664
+09-05-2026 16:06:08 [INFO] - [input_num_turns          ] avg:     19.329, min:      1.000, max:     59.000
+09-05-2026 16:06:08 [INFO] - [input_num_tokens         ] avg:  28899.074, min:  12504.000, max:  43366.000
+09-05-2026 16:06:08 [INFO] - [output_num_tokens        ] avg:    504.289, min:    298.000, max:    512.000
+09-05-2026 16:06:08 [INFO] - --------------------------------------------------
+09-05-2026 16:06:41 [INFO] - [96mFinished 12 out of 50 conversations (24%), 0 out of 10 clients finished, collected 428 measurements, runtime 290.929 sec[0m
+09-05-2026 16:06:41 [INFO] - [96mEstimated req/sec 1.471, estimated runtime left 921.277 sec[0m
+09-05-2026 16:06:41 [INFO] - --------------------------------------------------
+09-05-2026 16:06:41 [INFO] - [moving_avg_ttft_ms       ] avg:   6626.246 (150 samples)
+09-05-2026 16:06:41 [INFO] - [moving_avg_tpot_ms       ] avg:      0.006 (150 samples)
+09-05-2026 16:06:41 [INFO] - [ttft_ms                  ] avg:   6691.248, min:   3526.683, max:  10366.962
+09-05-2026 16:06:41 [INFO] - [tpot_ms                  ] avg:      0.005, min:      0.005, max:      0.010
+09-05-2026 16:06:41 [INFO] - [latency_ms               ] avg:   6693.985, min:   3528.274, max:  10369.664
+09-05-2026 16:06:41 [INFO] - [input_num_turns          ] avg:     18.514, min:      1.000, max:     59.000
+09-05-2026 16:06:41 [INFO] - [input_num_tokens         ] avg:  28395.762, min:  12504.000, max:  43366.000
+09-05-2026 16:06:41 [INFO] - [output_num_tokens        ] avg:    503.603, min:    298.000, max:    512.000
+09-05-2026 16:06:41 [INFO] - --------------------------------------------------
+09-05-2026 16:07:16 [WARNING] - [93mReceived HTTP status 400 (Bad Request): {"error":{"message":"This model's maximum context length is 40960 tokens. However, you requested 512 output tokens and your prompt contains at least 40449 input tokens, for a total of at least 40961 tokens. Please reduce the length of the input prompt or the number of requested output tokens. (parameter=input_tokens, value=40449)","type":"BadRequestError","param":"input_tokens","code":400}}[0m
+09-05-2026 16:07:16 [WARNING] - [93mClient 6 - Request rejected during conversation ID SWEBENCH_020 (turn: 29)[0m
+09-05-2026 16:07:40 [INFO] - [96mFinished 15 out of 50 conversations (30%), 0 out of 10 clients finished, collected 512 measurements, runtime 350.281 sec[0m
+09-05-2026 16:07:40 [INFO] - [96mEstimated req/sec 1.462, estimated runtime left 817.322 sec[0m
+09-05-2026 16:07:40 [INFO] - --------------------------------------------------
+09-05-2026 16:07:40 [INFO] - [moving_avg_ttft_ms       ] avg:   6762.951 (150 samples)
+09-05-2026 16:07:40 [INFO] - [moving_avg_tpot_ms       ] avg:      0.006 (150 samples)
+09-05-2026 16:07:40 [INFO] - [ttft_ms                  ] avg:   6735.813, min:   2479.041, max:  10366.962
+09-05-2026 16:07:40 [INFO] - [tpot_ms                  ] avg:      0.005, min:      0.005, max:      0.010
+09-05-2026 16:07:40 [INFO] - [latency_ms               ] avg:   6738.547, min:   2480.406, max:  10369.664
+09-05-2026 16:07:40 [INFO] - [input_num_turns          ] avg:     18.289, min:      1.000, max:     59.000
+09-05-2026 16:07:40 [INFO] - [input_num_tokens         ] avg:  28826.646, min:  12504.000, max:  43366.000
+09-05-2026 16:07:40 [INFO] - [output_num_tokens        ] avg:    502.336, min:    263.000, max:    512.000
+09-05-2026 16:07:40 [INFO] - --------------------------------------------------
+09-05-2026 16:07:53 [INFO] - [96mFinished 18 out of 50 conversations (36%), 0 out of 10 clients finished, collected 531 measurements, runtime 363.436 sec[0m
+09-05-2026 16:07:53 [INFO] - [96mEstimated req/sec 1.461, estimated runtime left 646.108 sec[0m
+09-05-2026 16:07:53 [INFO] - --------------------------------------------------
+09-05-2026 16:07:53 [INFO] - [moving_avg_ttft_ms       ] avg:   6815.438 (150 samples)
+09-05-2026 16:07:53 [INFO] - [moving_avg_tpot_ms       ] avg:      0.006 (150 samples)
+09-05-2026 16:07:53 [INFO] - [ttft_ms                  ] avg:   6744.146, min:   2479.041, max:  10366.962
+09-05-2026 16:07:53 [INFO] - [tpot_ms                  ] avg:      0.005, min:      0.005, max:      0.010
+09-05-2026 16:07:53 [INFO] - [latency_ms               ] avg:   6746.878, min:   2480.406, max:  10369.664
+09-05-2026 16:07:53 [INFO] - [input_num_turns          ] avg:     18.183, min:      1.000, max:     59.000
+09-05-2026 16:07:53 [INFO] - [input_num_tokens         ] avg:  28832.211, min:  12504.000, max:  43366.000
+09-05-2026 16:07:53 [INFO] - [output_num_tokens        ] avg:    502.292, min:    263.000, max:    512.000
+09-05-2026 16:07:53 [INFO] - --------------------------------------------------
+09-05-2026 16:08:15 [INFO] - [96mFinished 21 out of 50 conversations (42%), 0 out of 10 clients finished, collected 563 measurements, runtime 384.812 sec[0m
+09-05-2026 16:08:15 [INFO] - [96mEstimated req/sec 1.463, estimated runtime left 531.407 sec[0m
+09-05-2026 16:08:15 [INFO] - --------------------------------------------------
+09-05-2026 16:08:15 [INFO] - [moving_avg_ttft_ms       ] avg:   6855.075 (150 samples)
+09-05-2026 16:08:15 [INFO] - [moving_avg_tpot_ms       ] avg:      0.005 (150 samples)
+09-05-2026 16:08:15 [INFO] - [ttft_ms                  ] avg:   6735.042, min:   2479.041, max:  10366.962
+09-05-2026 16:08:15 [INFO] - [tpot_ms                  ] avg:      0.005, min:      0.005, max:      0.010
+09-05-2026 16:08:15 [INFO] - [latency_ms               ] avg:   6737.767, min:   2480.406, max:  10369.664
+09-05-2026 16:08:15 [INFO] - [input_num_turns          ] avg:     17.789, min:      1.000, max:     59.000
+09-05-2026 16:08:15 [INFO] - [input_num_tokens         ] avg:  28689.698, min:  12504.000, max:  43366.000
+09-05-2026 16:08:15 [INFO] - [output_num_tokens        ] avg:    501.808, min:    263.000, max:    512.000
+09-05-2026 16:08:15 [INFO] - --------------------------------------------------
+09-05-2026 16:09:12 [INFO] - [96mFinished 24 out of 50 conversations (48%), 0 out of 10 clients finished, collected 649 measurements, runtime 442.571 sec[0m
+09-05-2026 16:09:12 [INFO] - [96mEstimated req/sec 1.466, estimated runtime left 479.452 sec[0m
+09-05-2026 16:09:12 [INFO] - --------------------------------------------------
+09-05-2026 16:09:12 [INFO] - [moving_avg_ttft_ms       ] avg:   6771.149 (150 samples)
+09-05-2026 16:09:12 [INFO] - [moving_avg_tpot_ms       ] avg:      0.005 (150 samples)
+09-05-2026 16:09:12 [INFO] - [ttft_ms                  ] avg:   6733.795, min:   2479.041, max:  10366.962
+09-05-2026 16:09:12 [INFO] - [tpot_ms                  ] avg:      0.005, min:      0.005, max:      0.010
+09-05-2026 16:09:12 [INFO] - [latency_ms               ] avg:   6736.518, min:   2480.406, max:  10369.664
+09-05-2026 16:09:12 [INFO] - [input_num_turns          ] avg:     17.330, min:      1.000, max:     59.000
+09-05-2026 16:09:12 [INFO] - [input_num_tokens         ] avg:  28637.792, min:  12504.000, max:  43366.000
+09-05-2026 16:09:12 [INFO] - [output_num_tokens        ] avg:    501.866, min:    263.000, max:    512.000
+09-05-2026 16:09:12 [INFO] - --------------------------------------------------
+09-05-2026 16:09:19 [INFO] - [96mFinished 27 out of 50 conversations (54%), 0 out of 10 clients finished, collected 658 measurements, runtime 449.257 sec[0m
+09-05-2026 16:09:19 [INFO] - [96mEstimated req/sec 1.465, estimated runtime left 382.701 sec[0m
+09-05-2026 16:09:19 [INFO] - --------------------------------------------------
+09-05-2026 16:09:19 [INFO] - [moving_avg_ttft_ms       ] avg:   6725.892 (150 samples)
+09-05-2026 16:09:19 [INFO] - [moving_avg_tpot_ms       ] avg:      0.005 (150 samples)
+09-05-2026 16:09:19 [INFO] - [ttft_ms                  ] avg:   6730.932, min:   2479.041, max:  10366.962
+09-05-2026 16:09:19 [INFO] - [tpot_ms                  ] avg:      0.005, min:      0.005, max:      0.010
+09-05-2026 16:09:19 [INFO] - [latency_ms               ] avg:   6733.655, min:   2480.406, max:  10369.664
+09-05-2026 16:09:19 [INFO] - [input_num_turns          ] avg:     17.389, min:      1.000, max:     59.000
+09-05-2026 16:09:19 [INFO] - [input_num_tokens         ] avg:  28689.135, min:  12504.000, max:  43366.000
+09-05-2026 16:09:19 [INFO] - [output_num_tokens        ] avg:    502.005, min:    263.000, max:    512.000
+09-05-2026 16:09:19 [INFO] - --------------------------------------------------
+09-05-2026 16:09:35 [INFO] - [96mFinished 30 out of 50 conversations (60%), 0 out of 10 clients finished, collected 682 measurements, runtime 465.431 sec[0m
+09-05-2026 16:09:35 [INFO] - [96mEstimated req/sec 1.465, estimated runtime left 310.287 sec[0m
+09-05-2026 16:09:35 [INFO] - --------------------------------------------------
+09-05-2026 16:09:35 [INFO] - [moving_avg_ttft_ms       ] avg:   6707.537 (150 samples)
+09-05-2026 16:09:35 [INFO] - [moving_avg_tpot_ms       ] avg:      0.005 (150 samples)
+09-05-2026 16:09:35 [INFO] - [ttft_ms                  ] avg:   6734.821, min:   2479.041, max:  10366.962
+09-05-2026 16:09:35 [INFO] - [tpot_ms                  ] avg:      0.005, min:      0.005, max:      0.010
+09-05-2026 16:09:35 [INFO] - [latency_ms               ] avg:   6737.544, min:   2480.406, max:  10369.664
+09-05-2026 16:09:35 [INFO] - [input_num_turns          ] avg:     17.296, min:      1.000, max:     59.000
+09-05-2026 16:09:35 [INFO] - [input_num_tokens         ] avg:  28626.424, min:  12504.000, max:  43366.000
+09-05-2026 16:09:35 [INFO] - [output_num_tokens        ] avg:    502.356, min:    263.000, max:    512.000
+09-05-2026 16:09:35 [INFO] - --------------------------------------------------
+09-05-2026 16:10:08 [INFO] - [93mClient 6 has no more work[0m
+09-05-2026 16:10:08 [INFO] - [96mClient 6 is done (num_successes=74, num_failures=2)[0m
+09-05-2026 16:10:08 [INFO] - [96mFinished 33 out of 50 conversations (66%), 0 out of 10 clients finished, collected 728 measurements, runtime 497.877 sec[0m
+09-05-2026 16:10:08 [INFO] - [96mEstimated req/sec 1.462, estimated runtime left 256.482 sec[0m
+09-05-2026 16:10:08 [INFO] - --------------------------------------------------
+09-05-2026 16:10:08 [INFO] - [moving_avg_ttft_ms       ] avg:   6733.084 (150 samples)
+09-05-2026 16:10:08 [INFO] - [moving_avg_tpot_ms       ] avg:      0.005 (150 samples)
+09-05-2026 16:10:08 [INFO] - [ttft_ms                  ] avg:   6737.646, min:   2479.041, max:  10366.962
+09-05-2026 16:10:08 [INFO] - [tpot_ms                  ] avg:      0.005, min:      0.005, max:      0.010
+09-05-2026 16:10:08 [INFO] - [latency_ms               ] avg:   6740.364, min:   2480.406, max:  10369.664
+09-05-2026 16:10:08 [INFO] - [input_num_turns          ] avg:     16.805, min:      1.000, max:     59.000
+09-05-2026 16:10:08 [INFO] - [input_num_tokens         ] avg:  28395.758, min:  12504.000, max:  43366.000
+09-05-2026 16:10:08 [INFO] - [output_num_tokens        ] avg:    502.239, min:    263.000, max:    512.000
+09-05-2026 16:10:08 [INFO] - --------------------------------------------------
+09-05-2026 16:10:08 [INFO] - [96m1 out of 10 clients finished[0m
+09-05-2026 16:10:08 [INFO] - [93mSending termination signal to clients[0m
+09-05-2026 16:10:08 [INFO] - [93mClient 1 received a termination signal[0m
+09-05-2026 16:10:08 [INFO] - [96mClient 1 is done (num_successes=76, num_failures=0)[0m
+09-05-2026 16:10:08 [INFO] - [96m2 out of 10 clients finished[0m
+09-05-2026 16:10:08 [INFO] - [93mClient 0 received a termination signal[0m
+09-05-2026 16:10:08 [INFO] - [96mClient 0 is done (num_successes=77, num_failures=0)[0m
+09-05-2026 16:10:08 [INFO] - [96m3 out of 10 clients finished[0m
+09-05-2026 16:10:09 [INFO] - [93mClient 8 received a termination signal[0m
+09-05-2026 16:10:09 [INFO] - [96mClient 8 is done (num_successes=72, num_failures=1)[0m
+09-05-2026 16:10:09 [INFO] - [96m4 out of 10 clients finished[0m
+09-05-2026 16:10:09 [INFO] - [93mClient 4 received a termination signal[0m
+09-05-2026 16:10:09 [INFO] - [96mClient 4 is done (num_successes=73, num_failures=1)[0m
+09-05-2026 16:10:09 [INFO] - [96m5 out of 10 clients finished[0m
+09-05-2026 16:10:10 [INFO] - [93mClient 3 received a termination signal[0m
+09-05-2026 16:10:10 [INFO] - [96mClient 3 is done (num_successes=75, num_failures=0)[0m
+09-05-2026 16:10:10 [INFO] - [96m6 out of 10 clients finished[0m
+09-05-2026 16:10:11 [INFO] - [93mClient 5 received a termination signal[0m
+09-05-2026 16:10:11 [INFO] - [96mClient 5 is done (num_successes=72, num_failures=1)[0m
+09-05-2026 16:10:11 [INFO] - [96m7 out of 10 clients finished[0m
+09-05-2026 16:10:11 [INFO] - [93mClient 9 received a termination signal[0m
+09-05-2026 16:10:11 [INFO] - [96mClient 9 is done (num_successes=72, num_failures=1)[0m
+09-05-2026 16:10:11 [INFO] - [96m8 out of 10 clients finished[0m
+09-05-2026 16:10:11 [INFO] - [93mClient 2 received a termination signal[0m
+09-05-2026 16:10:11 [INFO] - [96mClient 2 is done (num_successes=74, num_failures=1)[0m
+09-05-2026 16:10:11 [INFO] - [96m9 out of 10 clients finished[0m
+09-05-2026 16:10:12 [INFO] - [93mClient 7 received a termination signal[0m
+09-05-2026 16:10:12 [INFO] - [96mClient 7 is done (num_successes=72, num_failures=1)[0m
+09-05-2026 16:10:12 [INFO] - [96m10 out of 10 clients finished[0m
+09-05-2026 16:10:12 [INFO] - [96mAll 10 clients finished[0m
+09-05-2026 16:10:12 [INFO] - Collected 737 samples from all the clients
+09-05-2026 16:10:12 [INFO] - [96mWaiting for client client_0 (is alive: False)[0m
+09-05-2026 16:10:12 [INFO] - [96mWaiting for client client_1 (is alive: False)[0m
+09-05-2026 16:10:12 [INFO] - [96mWaiting for client client_2 (is alive: False)[0m
+09-05-2026 16:10:12 [INFO] - [96mWaiting for client client_3 (is alive: False)[0m
+09-05-2026 16:10:12 [INFO] - [96mWaiting for client client_4 (is alive: False)[0m
+09-05-2026 16:10:12 [INFO] - [96mWaiting for client client_5 (is alive: False)[0m
+09-05-2026 16:10:12 [INFO] - [96mWaiting for client client_6 (is alive: False)[0m
+09-05-2026 16:10:12 [INFO] - [96mWaiting for client client_7 (is alive: True)[0m
+09-05-2026 16:10:12 [INFO] - [96mWaiting for client client_8 (is alive: False)[0m
+09-05-2026 16:10:12 [INFO] - [96mWaiting for client client_9 (is alive: False)[0m
+09-05-2026 16:10:12 [INFO] - All 10 clients exited (successfully finished 33 out of 50 conversations)
+09-05-2026 16:10:12 [INFO] - [92mAll clients finished, benchmark runtime: 501.761 sec (501761.214 ms), requests per second: 1.469[0m
+09-05-2026 16:10:12 [INFO] - Processing 737 samples...
+09-05-2026 16:10:12 [INFO] - [92mWriting per-request stats JSON: /home/lychee/mycode/vllm_mooncake/benchmarks/002-swebench-real/data/baseline_2inst_stats.json[0m
+----------------------------------------------------------------------------------------------------
+[93mParameters:[0m
+model=/mnt/afs/models/Qwen/Qwen3-8B
+num_clients=10
+num_conversations=50
+active_conversations=10
+seed=0
+min_tokens=256
+max_tokens=512
+----------------------------------------------------------------------------------------------------
+[93mStatistics summary:[0m
+runtime_sec = 501.340
+requests_per_sec = 1.470
+----------------------------------------------------------------------------------------------------
+                   count      mean       std  ...       90%       99%       max
+ttft_ms            737.0  6.73e+03  1.03e+03  ...  7.89e+03   9156.29  10366.96
+tpot_ms            737.0  5.43e-03  7.31e-04  ...  5.47e-03      0.01      0.01
+latency_ms         737.0  6.74e+03  1.03e+03  ...  7.90e+03   9158.99  10369.66
+input_num_turns    737.0  1.67e+01  1.14e+01  ...  3.10e+01     51.00     59.00
+input_num_tokens   737.0  2.84e+04  7.82e+03  ...  3.80e+04  41352.32  43366.00
+output_num_tokens  737.0  5.02e+02  3.87e+01  ...  5.12e+02    512.00    512.00
+output_num_chunks  737.0  5.00e+02  3.98e+01  ...  5.11e+02    511.00    511.00
+
+[7 rows x 10 columns]
+----------------------------------------------------------------------------------------------------

@@ -1,0 +1,203 @@
+09-05-2026 10:57:42 [INFO] - Namespace(input_file='benchmarks/001-mooncake-store-repro/data/exp_multi_instance_20conv_15turns.json', output_file=None, seed=0, model='/mnt/afs/models/Qwen/Qwen3-8B', served_model_name=None, url='http://127.0.0.1:8190', num_clients=20, max_active_conversations=20, max_num_requests=None, warmup_step=False, max_turns=None, no_early_stop=False, limit_max_tokens=200, limit_min_tokens=200, request_rate=0, max_retries=0, conversation_sampling=<ConversationSampling.ROUND_ROBIN: 'round_robin'>, verify_output=False, request_timeout_sec=120, no_stream=False, excel_output=False, stats_json_output='benchmarks/001-mooncake-store-repro/data/exp_multi_b_mooncake_rdma_stats.json', verbose=False, print_content=False, warmup_percentages='0%')
+09-05-2026 10:57:42 [INFO] - [92mInput parameters:[0m
+09-05-2026 10:57:42 [INFO] - url=http://127.0.0.1:8190
+09-05-2026 10:57:42 [INFO] - model=/mnt/afs/models/Qwen/Qwen3-8B
+09-05-2026 10:57:42 [INFO] - num_clients=20
+09-05-2026 10:57:42 [INFO] - Warmup percentages (percentage of samples): [0.0]
+09-05-2026 10:57:42 [INFO] - Loading tokenizer
+09-05-2026 10:57:42 [INFO] - [94mCollecting information from server: http://127.0.0.1:8190[0m
+09-05-2026 10:57:42 [INFO] - [94mServer version: {"version":"0.1.dev1+ge444f6278"}[0m
+09-05-2026 10:57:42 [INFO] - [94mModels:[0m
+09-05-2026 10:57:42 [INFO] - [94m	model_id='/mnt/afs/models/Qwen/Qwen3-8B', max_model_len=32768[0m
+09-05-2026 10:57:42 [INFO] - Reading input file: benchmarks/001-mooncake-store-repro/data/exp_multi_instance_20conv_15turns.json
+09-05-2026 10:57:42 [INFO] - Found 20 items in the input file
+09-05-2026 10:57:42 [INFO] - Using 20 unique conversations (IDs)
+09-05-2026 10:57:42 [INFO] - [92mStarting 20 clients[0m
+----------------------------------------------------------------------------------------------------
+[93mConversations statistics:[0m
+----------------------------------------------------------------------------------------------------
+           count  mean  std   min   25%  ...   90%   99%  99.9%  99.99%   max
+num_turns   20.0  30.0  0.0  30.0  30.0  ...  30.0  30.0   30.0    30.0  30.0
+
+[1 rows x 12 columns]
+----------------------------------------------------------------------------------------------------
+09-05-2026 10:57:42 [INFO] - [96mStarted client 0: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:57:42 [INFO] - [96mStarted client 1: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:57:42 [INFO] - [96mStarted client 2: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:57:42 [INFO] - [96mStarted client 3: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:57:42 [INFO] - [96mStarted client 4: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:57:42 [INFO] - [96mStarted client 5: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:57:42 [INFO] - [96mStarted client 6: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:57:42 [INFO] - [96mStarted client 7: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:57:42 [INFO] - [96mStarted client 8: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:57:42 [INFO] - [96mStarted client 9: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:57:42 [INFO] - [96mStarted client 10: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:57:42 [INFO] - [96mStarted client 11: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:57:42 [INFO] - [96mStarted client 12: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:57:42 [INFO] - [96mStarted client 13: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:57:42 [INFO] - [96mStarted client 14: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:57:42 [INFO] - [96mStarted client 15: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:57:42 [INFO] - [96mStarted client 16: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:57:43 [INFO] - [96mStarted client 17: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:57:43 [INFO] - [96mStarted client 18: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:57:43 [INFO] - [96mStarted client 19: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:58:18 [INFO] - [93mClient 0 has no more work[0m
+09-05-2026 10:58:18 [INFO] - [96mClient 0 is done (num_successes=15, num_failures=0)[0m
+09-05-2026 10:58:18 [INFO] - [96m1 out of 20 clients finished[0m
+09-05-2026 10:58:18 [INFO] - [93mSending termination signal to clients[0m
+09-05-2026 10:58:19 [INFO] - [93mClient 1 received a termination signal[0m
+09-05-2026 10:58:19 [INFO] - [96mClient 1 is done (num_successes=15, num_failures=0)[0m
+09-05-2026 10:58:19 [INFO] - [96m2 out of 20 clients finished[0m
+09-05-2026 10:58:19 [INFO] - [93mClient 4 received a termination signal[0m
+09-05-2026 10:58:19 [INFO] - [96mClient 4 is done (num_successes=15, num_failures=0)[0m
+09-05-2026 10:58:19 [INFO] - [96m3 out of 20 clients finished[0m
+09-05-2026 10:58:19 [INFO] - [93mClient 13 received a termination signal[0m
+09-05-2026 10:58:19 [INFO] - [96mClient 13 is done (num_successes=15, num_failures=0)[0m
+09-05-2026 10:58:19 [INFO] - [96m4 out of 20 clients finished[0m
+09-05-2026 10:58:19 [INFO] - [93mClient 18 received a termination signal[0m
+09-05-2026 10:58:19 [INFO] - [96mFinished 5 out of 20 conversations (25%), 4 out of 20 clients finished, collected 285 measurements, runtime 36.398 sec[0m
+09-05-2026 10:58:19 [INFO] - [96mClient 18 is done (num_successes=15, num_failures=0)[0m
+09-05-2026 10:58:19 [INFO] - [96mEstimated req/sec 7.83, estimated runtime left 109.193 sec[0m
+09-05-2026 10:58:19 [INFO] - --------------------------------------------------
+09-05-2026 10:58:19 [INFO] - [moving_avg_ttft_ms       ] avg:   2372.752 (285 samples)
+09-05-2026 10:58:19 [INFO] - [moving_avg_tpot_ms       ] avg:      0.006 (285 samples)
+09-05-2026 10:58:19 [INFO] - [ttft_ms                  ] avg:   2372.752, min:   1506.703, max:   3461.358
+09-05-2026 10:58:19 [INFO] - [tpot_ms                  ] avg:      0.006, min:      0.005, max:      0.010
+09-05-2026 10:58:19 [INFO] - [latency_ms               ] avg:   2373.870, min:   1507.783, max:   3463.016
+09-05-2026 10:58:19 [INFO] - [input_num_turns          ] avg:     14.263, min:      1.000, max:     29.000
+09-05-2026 10:58:19 [INFO] - [input_num_tokens         ] avg:  12238.540, min:   4128.000, max:  21250.000
+09-05-2026 10:58:19 [INFO] - [output_num_tokens        ] avg:    200.000, min:    200.000, max:    200.000
+09-05-2026 10:58:19 [INFO] - --------------------------------------------------
+09-05-2026 10:58:19 [INFO] - [96m5 out of 20 clients finished[0m
+09-05-2026 10:58:19 [INFO] - [93mClient 14 received a termination signal[0m
+09-05-2026 10:58:19 [INFO] - [96mClient 14 is done (num_successes=15, num_failures=0)[0m
+09-05-2026 10:58:19 [INFO] - [96m6 out of 20 clients finished[0m
+09-05-2026 10:58:19 [INFO] - [93mClient 15 received a termination signal[0m
+09-05-2026 10:58:19 [INFO] - [96mClient 15 is done (num_successes=15, num_failures=0)[0m
+09-05-2026 10:58:19 [INFO] - [96m7 out of 20 clients finished[0m
+09-05-2026 10:58:19 [INFO] - [93mClient 12 received a termination signal[0m
+09-05-2026 10:58:19 [INFO] - [96mClient 12 is done (num_successes=15, num_failures=0)[0m
+09-05-2026 10:58:19 [INFO] - [96m8 out of 20 clients finished[0m
+09-05-2026 10:58:19 [INFO] - [93mClient 8 received a termination signal[0m
+09-05-2026 10:58:19 [INFO] - [96mClient 8 is done (num_successes=15, num_failures=0)[0m
+09-05-2026 10:58:19 [INFO] - [96m9 out of 20 clients finished[0m
+09-05-2026 10:58:19 [INFO] - [93mClient 10 received a termination signal[0m
+09-05-2026 10:58:19 [INFO] - [96mClient 10 is done (num_successes=15, num_failures=0)[0m
+09-05-2026 10:58:19 [INFO] - [96mFinished 10 out of 20 conversations (50%), 9 out of 20 clients finished, collected 290 measurements, runtime 36.471 sec[0m
+09-05-2026 10:58:19 [INFO] - [96mEstimated req/sec 7.951, estimated runtime left 36.471 sec[0m
+09-05-2026 10:58:19 [INFO] - --------------------------------------------------
+09-05-2026 10:58:19 [INFO] - [moving_avg_ttft_ms       ] avg:   2383.984 (290 samples)
+09-05-2026 10:58:19 [INFO] - [moving_avg_tpot_ms       ] avg:      0.006 (290 samples)
+09-05-2026 10:58:19 [INFO] - [ttft_ms                  ] avg:   2383.984, min:   1506.703, max:   3461.358
+09-05-2026 10:58:19 [INFO] - [tpot_ms                  ] avg:      0.006, min:      0.005, max:      0.010
+09-05-2026 10:58:19 [INFO] - [latency_ms               ] avg:   2385.103, min:   1507.783, max:   3463.016
+09-05-2026 10:58:19 [INFO] - [input_num_turns          ] avg:     14.517, min:      1.000, max:     29.000
+09-05-2026 10:58:19 [INFO] - [input_num_tokens         ] avg:  12393.914, min:   4128.000, max:  21251.000
+09-05-2026 10:58:19 [INFO] - [output_num_tokens        ] avg:    200.000, min:    200.000, max:    200.000
+09-05-2026 10:58:19 [INFO] - --------------------------------------------------
+09-05-2026 10:58:19 [INFO] - [96m10 out of 20 clients finished[0m
+09-05-2026 10:58:19 [INFO] - [93mClient 7 received a termination signal[0m
+09-05-2026 10:58:19 [INFO] - [96mClient 7 is done (num_successes=15, num_failures=0)[0m
+09-05-2026 10:58:19 [INFO] - [96m11 out of 20 clients finished[0m
+09-05-2026 10:58:19 [INFO] - [93mClient 19 received a termination signal[0m
+09-05-2026 10:58:19 [INFO] - [96mClient 19 is done (num_successes=15, num_failures=0)[0m
+09-05-2026 10:58:19 [INFO] - [96m12 out of 20 clients finished[0m
+09-05-2026 10:58:19 [INFO] - [93mClient 5 received a termination signal[0m
+09-05-2026 10:58:19 [INFO] - [96mClient 5 is done (num_successes=15, num_failures=0)[0m
+09-05-2026 10:58:19 [INFO] - [96m13 out of 20 clients finished[0m
+09-05-2026 10:58:19 [INFO] - [93mClient 16 received a termination signal[0m
+09-05-2026 10:58:19 [INFO] - [96mClient 16 is done (num_successes=15, num_failures=0)[0m
+09-05-2026 10:58:19 [INFO] - [96m14 out of 20 clients finished[0m
+09-05-2026 10:58:19 [INFO] - [93mClient 6 received a termination signal[0m
+09-05-2026 10:58:19 [INFO] - [93mClient 11 received a termination signal[0m
+09-05-2026 10:58:19 [INFO] - [96mFinished 15 out of 20 conversations (75%), 14 out of 20 clients finished, collected 296 measurements, runtime 36.549 sec[0m
+09-05-2026 10:58:19 [INFO] - [96mEstimated req/sec 8.099, estimated runtime left 12.183 sec[0m
+09-05-2026 10:58:19 [INFO] - --------------------------------------------------
+09-05-2026 10:58:19 [INFO] - [96mClient 6 is done (num_successes=15, num_failures=0)[0m
+09-05-2026 10:58:19 [INFO] - [moving_avg_ttft_ms       ] avg:   2399.441 (296 samples)
+09-05-2026 10:58:19 [INFO] - [moving_avg_tpot_ms       ] avg:      0.006 (296 samples)
+09-05-2026 10:58:19 [INFO] - [ttft_ms                  ] avg:   2399.441, min:   1506.703, max:   3461.358
+09-05-2026 10:58:19 [INFO] - [tpot_ms                  ] avg:      0.006, min:      0.005, max:      0.010
+09-05-2026 10:58:19 [INFO] - [latency_ms               ] avg:   2400.563, min:   1507.783, max:   3463.016
+09-05-2026 10:58:19 [INFO] - [input_num_turns          ] avg:     14.811, min:      1.000, max:     29.000
+09-05-2026 10:58:19 [INFO] - [input_num_tokens         ] avg:  12573.443, min:   4128.000, max:  21252.000
+09-05-2026 10:58:19 [INFO] - [96mClient 11 is done (num_successes=15, num_failures=0)[0m
+09-05-2026 10:58:19 [INFO] - [output_num_tokens        ] avg:    200.000, min:    200.000, max:    200.000
+09-05-2026 10:58:19 [INFO] - --------------------------------------------------
+09-05-2026 10:58:19 [INFO] - [96m15 out of 20 clients finished[0m
+09-05-2026 10:58:19 [INFO] - [96m16 out of 20 clients finished[0m
+09-05-2026 10:58:19 [INFO] - [93mClient 17 received a termination signal[0m
+09-05-2026 10:58:19 [INFO] - [93mClient 9 received a termination signal[0m
+09-05-2026 10:58:19 [INFO] - [96mClient 17 is done (num_successes=15, num_failures=0)[0m
+09-05-2026 10:58:19 [INFO] - [96mClient 9 is done (num_successes=15, num_failures=0)[0m
+09-05-2026 10:58:19 [INFO] - [96m17 out of 20 clients finished[0m
+09-05-2026 10:58:19 [INFO] - [96m18 out of 20 clients finished[0m
+09-05-2026 10:58:19 [INFO] - [93mClient 2 received a termination signal[0m
+09-05-2026 10:58:19 [INFO] - [96mClient 2 is done (num_successes=15, num_failures=0)[0m
+09-05-2026 10:58:19 [INFO] - [96m19 out of 20 clients finished[0m
+09-05-2026 10:58:19 [INFO] - [93mClient 3 received a termination signal[0m
+09-05-2026 10:58:19 [INFO] - [96mClient 3 is done (num_successes=15, num_failures=0)[0m
+09-05-2026 10:58:19 [INFO] - [96mFinished 20 out of 20 conversations (100%), 19 out of 20 clients finished, collected 300 measurements, runtime 36.591 sec[0m
+09-05-2026 10:58:19 [INFO] - [96mEstimated req/sec 8.199, estimated runtime left 0.0 sec[0m
+09-05-2026 10:58:19 [INFO] - --------------------------------------------------
+09-05-2026 10:58:19 [INFO] - [moving_avg_ttft_ms       ] avg:   2408.233 (300 samples)
+09-05-2026 10:58:19 [INFO] - [moving_avg_tpot_ms       ] avg:      0.006 (300 samples)
+09-05-2026 10:58:19 [INFO] - [ttft_ms                  ] avg:   2408.233, min:   1506.703, max:   3461.358
+09-05-2026 10:58:19 [INFO] - [tpot_ms                  ] avg:      0.006, min:      0.005, max:      0.010
+09-05-2026 10:58:19 [INFO] - [latency_ms               ] avg:   2409.357, min:   1507.783, max:   3463.016
+09-05-2026 10:58:19 [INFO] - [input_num_turns          ] avg:     15.000, min:      1.000, max:     29.000
+09-05-2026 10:58:19 [INFO] - [input_num_tokens         ] avg:  12689.143, min:   4128.000, max:  21254.000
+09-05-2026 10:58:19 [INFO] - [output_num_tokens        ] avg:    200.000, min:    200.000, max:    200.000
+09-05-2026 10:58:19 [INFO] - --------------------------------------------------
+09-05-2026 10:58:19 [INFO] - [96m20 out of 20 clients finished[0m
+09-05-2026 10:58:19 [INFO] - [96mAll 20 clients finished[0m
+09-05-2026 10:58:19 [INFO] - Collected 300 samples from all the clients
+09-05-2026 10:58:19 [INFO] - [96mWaiting for client client_0 (is alive: False)[0m
+09-05-2026 10:58:19 [INFO] - [96mWaiting for client client_1 (is alive: False)[0m
+09-05-2026 10:58:19 [INFO] - [96mWaiting for client client_2 (is alive: True)[0m
+09-05-2026 10:58:19 [INFO] - [96mWaiting for client client_3 (is alive: True)[0m
+09-05-2026 10:58:19 [INFO] - [96mWaiting for client client_4 (is alive: False)[0m
+09-05-2026 10:58:19 [INFO] - [96mWaiting for client client_5 (is alive: False)[0m
+09-05-2026 10:58:19 [INFO] - [96mWaiting for client client_6 (is alive: False)[0m
+09-05-2026 10:58:19 [INFO] - [96mWaiting for client client_7 (is alive: False)[0m
+09-05-2026 10:58:19 [INFO] - [96mWaiting for client client_8 (is alive: False)[0m
+09-05-2026 10:58:19 [INFO] - [96mWaiting for client client_9 (is alive: False)[0m
+09-05-2026 10:58:19 [INFO] - [96mWaiting for client client_10 (is alive: False)[0m
+09-05-2026 10:58:19 [INFO] - [96mWaiting for client client_11 (is alive: False)[0m
+09-05-2026 10:58:19 [INFO] - [96mWaiting for client client_12 (is alive: False)[0m
+09-05-2026 10:58:19 [INFO] - [96mWaiting for client client_13 (is alive: False)[0m
+09-05-2026 10:58:19 [INFO] - [96mWaiting for client client_14 (is alive: False)[0m
+09-05-2026 10:58:19 [INFO] - [96mWaiting for client client_15 (is alive: False)[0m
+09-05-2026 10:58:19 [INFO] - [96mWaiting for client client_16 (is alive: False)[0m
+09-05-2026 10:58:19 [INFO] - [96mWaiting for client client_17 (is alive: False)[0m
+09-05-2026 10:58:19 [INFO] - [96mWaiting for client client_18 (is alive: False)[0m
+09-05-2026 10:58:19 [INFO] - [96mWaiting for client client_19 (is alive: False)[0m
+09-05-2026 10:58:19 [INFO] - All 20 clients exited (successfully finished 20 out of 20 conversations)
+09-05-2026 10:58:19 [INFO] - [92mAll clients finished, benchmark runtime: 36.611 sec (36611.156 ms), requests per second: 8.194[0m
+09-05-2026 10:58:19 [INFO] - Processing 300 samples...
+09-05-2026 10:58:19 [INFO] - [92mWriting per-request stats JSON: benchmarks/001-mooncake-store-repro/data/exp_multi_b_mooncake_rdma_stats.json[0m
+----------------------------------------------------------------------------------------------------
+[93mParameters:[0m
+model=/mnt/afs/models/Qwen/Qwen3-8B
+num_clients=20
+num_conversations=20
+active_conversations=20
+seed=0
+min_tokens=200
+max_tokens=200
+----------------------------------------------------------------------------------------------------
+[93mStatistics summary:[0m
+runtime_sec = 36.449
+requests_per_sec = 8.231
+----------------------------------------------------------------------------------------------------
+                   count      mean       std  ...       90%       99%       max
+ttft_ms            300.0  2.41e+03  5.09e+02  ...  3.08e+03  3.37e+03   3461.36
+tpot_ms            300.0  5.65e-03  9.80e-04  ...  5.95e-03  9.90e-03      0.01
+latency_ms         300.0  2.41e+03  5.09e+02  ...  3.08e+03  3.37e+03   3463.02
+input_num_turns    300.0  1.50e+01  8.66e+00  ...  2.70e+01  2.90e+01     29.00
+input_num_tokens   300.0  1.27e+04  5.29e+03  ...  2.00e+04  2.13e+04  21254.00
+output_num_tokens  300.0  2.00e+02  0.00e+00  ...  2.00e+02  2.00e+02    200.00
+output_num_chunks  300.0  1.99e+02  1.71e-01  ...  1.99e+02  1.99e+02    199.00
+
+[7 rows x 10 columns]
+----------------------------------------------------------------------------------------------------

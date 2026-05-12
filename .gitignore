@@ -10,3 +10,6 @@ dist/
 *.swp
 *.swo
 *~
+/Mooncake/
+/vllm/
+/data/

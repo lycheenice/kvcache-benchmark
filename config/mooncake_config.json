@@ -1,0 +1,9 @@
+{
+  "local_hostname": "100.76.128.11",
+  "metadata_server": "http://127.0.0.1:9090/metadata",
+  "global_segment_size": "80GB",
+  "local_buffer_size": 1073741824,
+  "protocol": "rdma",
+  "device_name": "mlx5_0",
+  "master_server_address": "127.0.0.1:50051"
+}

@@ -1,0 +1,167 @@
+09-05-2026 10:19:12 [INFO] - Namespace(input_file='benchmarks/001-mooncake-store-repro/data/exp_multi_instance_20conv_15turns.json', output_file=None, seed=0, model='/mnt/afs/models/Qwen/Qwen3-8B', served_model_name=None, url='http://127.0.0.1:8190', num_clients=20, max_active_conversations=20, max_num_requests=None, warmup_step=False, max_turns=None, no_early_stop=False, limit_max_tokens=200, limit_min_tokens=200, request_rate=0, max_retries=0, conversation_sampling=<ConversationSampling.ROUND_ROBIN: 'round_robin'>, verify_output=False, request_timeout_sec=120, no_stream=False, excel_output=False, stats_json_output='benchmarks/001-mooncake-store-repro/data/exp_multi_b_mooncake_stats.json', verbose=False, print_content=False, warmup_percentages='0%')
+09-05-2026 10:19:12 [INFO] - [92mInput parameters:[0m
+09-05-2026 10:19:12 [INFO] - url=http://127.0.0.1:8190
+09-05-2026 10:19:12 [INFO] - model=/mnt/afs/models/Qwen/Qwen3-8B
+09-05-2026 10:19:12 [INFO] - num_clients=20
+09-05-2026 10:19:12 [INFO] - Warmup percentages (percentage of samples): [0.0]
+09-05-2026 10:19:12 [INFO] - Loading tokenizer
+09-05-2026 10:19:13 [INFO] - [94mCollecting information from server: http://127.0.0.1:8190[0m
+09-05-2026 10:19:13 [INFO] - [94mServer version: {"version":"0.1.dev1+ge444f6278"}[0m
+09-05-2026 10:19:13 [INFO] - [94mModels:[0m
+09-05-2026 10:19:13 [INFO] - [94m	model_id='/mnt/afs/models/Qwen/Qwen3-8B', max_model_len=32768[0m
+09-05-2026 10:19:13 [INFO] - Reading input file: benchmarks/001-mooncake-store-repro/data/exp_multi_instance_20conv_15turns.json
+09-05-2026 10:19:13 [INFO] - Found 20 items in the input file
+09-05-2026 10:19:13 [INFO] - Using 20 unique conversations (IDs)
+09-05-2026 10:19:13 [INFO] - [92mStarting 20 clients[0m
+----------------------------------------------------------------------------------------------------
+[93mConversations statistics:[0m
+----------------------------------------------------------------------------------------------------
+           count  mean  std   min   25%  ...   90%   99%  99.9%  99.99%   max
+num_turns   20.0  30.0  0.0  30.0  30.0  ...  30.0  30.0   30.0    30.0  30.0
+
+[1 rows x 12 columns]
+----------------------------------------------------------------------------------------------------
+09-05-2026 10:19:13 [INFO] - [96mStarted client 0: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:19:13 [INFO] - [96mStarted client 1: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:19:13 [INFO] - [96mStarted client 2: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:19:13 [INFO] - [96mStarted client 3: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:19:13 [INFO] - [96mStarted client 4: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:19:13 [INFO] - [96mStarted client 5: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:19:13 [INFO] - [96mStarted client 6: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:19:13 [INFO] - [96mStarted client 7: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:19:13 [INFO] - [96mStarted client 8: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:19:13 [INFO] - [96mStarted client 9: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:19:13 [INFO] - [96mStarted client 10: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:19:13 [INFO] - [96mStarted client 11: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:19:13 [INFO] - [96mStarted client 12: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:19:13 [INFO] - [96mStarted client 13: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:19:13 [INFO] - [96mStarted client 14: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:19:13 [INFO] - [96mStarted client 15: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:19:13 [INFO] - [96mStarted client 16: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:19:13 [INFO] - [96mStarted client 17: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:19:13 [INFO] - [96mStarted client 18: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:19:13 [INFO] - [96mStarted client 19: max_num_requests=None, max_active_conversations=1[0m
+09-05-2026 10:19:46 [INFO] - [93mClient 1 has no more work[0m
+09-05-2026 10:19:46 [INFO] - [96mClient 1 is done (num_successes=15, num_failures=0)[0m
+09-05-2026 10:19:46 [INFO] - [96m1 out of 20 clients finished[0m
+09-05-2026 10:19:46 [INFO] - [93mSending termination signal to clients[0m
+09-05-2026 10:19:46 [INFO] - [93mClient 10 received a termination signal[0m
+09-05-2026 10:19:46 [INFO] - [96mClient 10 is done (num_successes=14, num_failures=0)[0m
+09-05-2026 10:19:46 [INFO] - [96m2 out of 20 clients finished[0m
+09-05-2026 10:19:46 [INFO] - [93mClient 9 received a termination signal[0m
+09-05-2026 10:19:46 [INFO] - [96mClient 9 is done (num_successes=14, num_failures=0)[0m
+09-05-2026 10:19:46 [INFO] - [96m3 out of 20 clients finished[0m
+09-05-2026 10:19:46 [INFO] - [93mClient 16 received a termination signal[0m
+09-05-2026 10:19:46 [INFO] - [96mClient 16 is done (num_successes=14, num_failures=0)[0m
+09-05-2026 10:19:46 [INFO] - [96m4 out of 20 clients finished[0m
+09-05-2026 10:19:46 [INFO] - [93mClient 19 received a termination signal[0m
+09-05-2026 10:19:46 [INFO] - [96mClient 19 is done (num_successes=15, num_failures=0)[0m
+09-05-2026 10:19:46 [INFO] - [96m5 out of 20 clients finished[0m
+09-05-2026 10:19:47 [INFO] - [93mClient 15 received a termination signal[0m
+09-05-2026 10:19:47 [INFO] - [96mClient 15 is done (num_successes=14, num_failures=0)[0m
+09-05-2026 10:19:47 [INFO] - [96m6 out of 20 clients finished[0m
+09-05-2026 10:19:47 [INFO] - [93mClient 4 received a termination signal[0m
+09-05-2026 10:19:47 [INFO] - [96mClient 4 is done (num_successes=15, num_failures=0)[0m
+09-05-2026 10:19:47 [INFO] - [96m7 out of 20 clients finished[0m
+09-05-2026 10:19:47 [INFO] - [93mClient 17 received a termination signal[0m
+09-05-2026 10:19:47 [INFO] - [96mClient 17 is done (num_successes=15, num_failures=0)[0m
+09-05-2026 10:19:47 [INFO] - [96m8 out of 20 clients finished[0m
+09-05-2026 10:19:47 [INFO] - [93mClient 3 received a termination signal[0m
+09-05-2026 10:19:47 [INFO] - [96mClient 3 is done (num_successes=15, num_failures=0)[0m
+09-05-2026 10:19:47 [INFO] - [96mFinished 5 out of 20 conversations (25%), 8 out of 20 clients finished, collected 202 measurements, runtime 34.270 sec[0m
+09-05-2026 10:19:47 [INFO] - [96mEstimated req/sec 5.894, estimated runtime left 102.81 sec[0m
+09-05-2026 10:19:47 [INFO] - --------------------------------------------------
+09-05-2026 10:19:47 [INFO] - [moving_avg_ttft_ms       ] avg:   2285.347 (202 samples)
+09-05-2026 10:19:47 [INFO] - [moving_avg_tpot_ms       ] avg:      0.006 (202 samples)
+09-05-2026 10:19:47 [INFO] - [ttft_ms                  ] avg:   2285.347, min:   1507.873, max:   3149.517
+09-05-2026 10:19:47 [INFO] - [tpot_ms                  ] avg:      0.006, min:      0.005, max:      0.009
+09-05-2026 10:19:47 [INFO] - [latency_ms               ] avg:   2286.451, min:   1508.948, max:   3150.558
+09-05-2026 10:19:47 [INFO] - [input_num_turns          ] avg:     12.752, min:      1.000, max:     29.000
+09-05-2026 10:19:47 [INFO] - [input_num_tokens         ] avg:  11314.653, min:   4128.000, max:  21251.000
+09-05-2026 10:19:47 [INFO] - [output_num_tokens        ] avg:    200.000, min:    200.000, max:    200.000
+09-05-2026 10:19:47 [INFO] - --------------------------------------------------
+09-05-2026 10:19:47 [INFO] - [96m9 out of 20 clients finished[0m
+09-05-2026 10:19:47 [INFO] - [93mClient 2 received a termination signal[0m
+09-05-2026 10:19:47 [INFO] - [96mClient 2 is done (num_successes=14, num_failures=0)[0m
+09-05-2026 10:19:47 [INFO] - [96m10 out of 20 clients finished[0m
+09-05-2026 10:19:47 [INFO] - [93mClient 11 received a termination signal[0m
+09-05-2026 10:19:47 [INFO] - [96mClient 11 is done (num_successes=15, num_failures=0)[0m
+09-05-2026 10:19:47 [INFO] - [96m11 out of 20 clients finished[0m
+09-05-2026 10:19:47 [INFO] - [93mClient 7 received a termination signal[0m
+09-05-2026 10:19:47 [INFO] - [96mClient 7 is done (num_successes=14, num_failures=0)[0m
+09-05-2026 10:19:47 [INFO] - [96m12 out of 20 clients finished[0m
+09-05-2026 10:19:53 [INFO] - [93mClient 12 received a termination signal[0m
+09-05-2026 10:19:53 [INFO] - [96mClient 12 is done (num_successes=3, num_failures=0)[0m
+09-05-2026 10:19:53 [INFO] - [96m13 out of 20 clients finished[0m
+09-05-2026 10:19:55 [INFO] - [93mClient 6 received a termination signal[0m
+09-05-2026 10:19:55 [INFO] - [96mClient 6 is done (num_successes=4, num_failures=0)[0m
+09-05-2026 10:19:55 [INFO] - [96m14 out of 20 clients finished[0m
+09-05-2026 10:19:58 [INFO] - [93mClient 8 received a termination signal[0m
+09-05-2026 10:19:58 [INFO] - [96mClient 8 is done (num_successes=4, num_failures=0)[0m
+09-05-2026 10:19:58 [INFO] - [96m15 out of 20 clients finished[0m
+09-05-2026 10:20:01 [INFO] - [93mClient 0 received a termination signal[0m
+09-05-2026 10:20:01 [INFO] - [96mClient 0 is done (num_successes=5, num_failures=0)[0m
+09-05-2026 10:20:01 [INFO] - [96m16 out of 20 clients finished[0m
+09-05-2026 10:20:01 [INFO] - [93mClient 13 received a termination signal[0m
+09-05-2026 10:20:01 [INFO] - [96mClient 13 is done (num_successes=6, num_failures=0)[0m
+09-05-2026 10:20:01 [INFO] - [96m17 out of 20 clients finished[0m
+09-05-2026 10:20:04 [INFO] - [93mClient 14 received a termination signal[0m
+09-05-2026 10:20:04 [INFO] - [96mClient 14 is done (num_successes=7, num_failures=0)[0m
+09-05-2026 10:20:04 [INFO] - [96m18 out of 20 clients finished[0m
+09-05-2026 10:20:18 [INFO] - [93mClient 18 received a termination signal[0m
+09-05-2026 10:20:18 [INFO] - [96mClient 18 is done (num_successes=4, num_failures=0)[0m
+09-05-2026 10:20:18 [INFO] - [96m19 out of 20 clients finished[0m
+09-05-2026 10:20:20 [INFO] - [93mClient 5 received a termination signal[0m
+09-05-2026 10:20:20 [INFO] - [96mClient 5 is done (num_successes=6, num_failures=0)[0m
+09-05-2026 10:20:20 [INFO] - [96m20 out of 20 clients finished[0m
+09-05-2026 10:20:20 [INFO] - [96mAll 20 clients finished[0m
+09-05-2026 10:20:20 [INFO] - Collected 213 samples from all the clients
+09-05-2026 10:20:20 [INFO] - [96mWaiting for client client_0 (is alive: False)[0m
+09-05-2026 10:20:20 [INFO] - [96mWaiting for client client_1 (is alive: False)[0m
+09-05-2026 10:20:20 [INFO] - [96mWaiting for client client_2 (is alive: False)[0m
+09-05-2026 10:20:20 [INFO] - [96mWaiting for client client_3 (is alive: False)[0m
+09-05-2026 10:20:20 [INFO] - [96mWaiting for client client_4 (is alive: False)[0m
+09-05-2026 10:20:20 [INFO] - [96mWaiting for client client_5 (is alive: True)[0m
+09-05-2026 10:20:20 [INFO] - [96mWaiting for client client_6 (is alive: False)[0m
+09-05-2026 10:20:20 [INFO] - [96mWaiting for client client_7 (is alive: False)[0m
+09-05-2026 10:20:20 [INFO] - [96mWaiting for client client_8 (is alive: False)[0m
+09-05-2026 10:20:20 [INFO] - [96mWaiting for client client_9 (is alive: False)[0m
+09-05-2026 10:20:20 [INFO] - [96mWaiting for client client_10 (is alive: False)[0m
+09-05-2026 10:20:20 [INFO] - [96mWaiting for client client_11 (is alive: False)[0m
+09-05-2026 10:20:20 [INFO] - [96mWaiting for client client_12 (is alive: False)[0m
+09-05-2026 10:20:20 [INFO] - [96mWaiting for client client_13 (is alive: False)[0m
+09-05-2026 10:20:20 [INFO] - [96mWaiting for client client_14 (is alive: False)[0m
+09-05-2026 10:20:20 [INFO] - [96mWaiting for client client_15 (is alive: False)[0m
+09-05-2026 10:20:20 [INFO] - [96mWaiting for client client_16 (is alive: False)[0m
+09-05-2026 10:20:20 [INFO] - [96mWaiting for client client_17 (is alive: False)[0m
+09-05-2026 10:20:20 [INFO] - [96mWaiting for client client_18 (is alive: False)[0m
+09-05-2026 10:20:20 [INFO] - [96mWaiting for client client_19 (is alive: False)[0m
+09-05-2026 10:20:20 [INFO] - All 20 clients exited (successfully finished 6 out of 20 conversations)
+09-05-2026 10:20:20 [INFO] - [92mAll clients finished, benchmark runtime: 67.596 sec (67595.986 ms), requests per second: 3.151[0m
+09-05-2026 10:20:20 [INFO] - Processing 213 samples...
+09-05-2026 10:20:20 [INFO] - [92mWriting per-request stats JSON: benchmarks/001-mooncake-store-repro/data/exp_multi_b_mooncake_stats.json[0m
+----------------------------------------------------------------------------------------------------
+[93mParameters:[0m
+model=/mnt/afs/models/Qwen/Qwen3-8B
+num_clients=20
+num_conversations=20
+active_conversations=20
+seed=0
+min_tokens=200
+max_tokens=200
+----------------------------------------------------------------------------------------------------
+[93mStatistics summary:[0m
+runtime_sec = 34.291
+requests_per_sec = 6.212
+----------------------------------------------------------------------------------------------------
+                   count      mean       std  ...       90%       99%       max
+ttft_ms            213.0  3.80e+03  7.90e+03  ...  2.92e+03  3.98e+04  5.89e+04
+tpot_ms            213.0  5.54e-03  7.16e-04  ...  5.83e-03  9.14e-03  9.43e-03
+latency_ms         213.0  3.80e+03  7.90e+03  ...  2.92e+03  3.98e+04  5.89e+04
+input_num_turns    213.0  1.28e+01  8.53e+00  ...  2.50e+01  2.90e+01  2.90e+01
+input_num_tokens   213.0  1.14e+04  5.21e+03  ...  1.88e+04  2.13e+04  2.13e+04
+output_num_tokens  213.0  2.00e+02  0.00e+00  ...  2.00e+02  2.00e+02  2.00e+02
+output_num_chunks  213.0  1.99e+02  2.12e-01  ...  1.99e+02  1.99e+02  1.99e+02
+
+[7 rows x 10 columns]
+----------------------------------------------------------------------------------------------------

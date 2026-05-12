@@ -1,0 +1,811 @@
+WARNING 05-09 16:10:55 [argparse_utils.py:257] With `vllm serve`, you should provide the model as a positional argument or in a config file instead of via the `--model` option. The `--model` option will be removed in a future version.
+(APIServer pid=3502471) INFO 05-09 16:10:55 [utils.py:299] 
+(APIServer pid=3502471) INFO 05-09 16:10:55 [utils.py:299]        █     █     █▄   ▄█
+(APIServer pid=3502471) INFO 05-09 16:10:55 [utils.py:299]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.1.dev1+ge444f6278
+(APIServer pid=3502471) INFO 05-09 16:10:55 [utils.py:299]   █▄█▀ █     █     █     █  model   /mnt/afs/models/Qwen/Qwen3-8B
+(APIServer pid=3502471) INFO 05-09 16:10:55 [utils.py:299]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=3502471) INFO 05-09 16:10:55 [utils.py:299] 
+(APIServer pid=3502471) INFO 05-09 16:10:55 [utils.py:233] non-default args: {'model_tag': '/mnt/afs/models/Qwen/Qwen3-8B', 'port': 8193, 'disable_uvicorn_access_log': True, 'model': '/mnt/afs/models/Qwen/Qwen3-8B', 'trust_remote_code': True, 'max_model_len': 40960, 'block_size': 64, 'gpu_memory_utilization': 0.9, 'enable_prefix_caching': True, 'enable_chunked_prefill': True, 'disable_hybrid_kv_cache_manager': True, 'kv_transfer_config': KVTransferConfig(kv_connector='MooncakeStoreConnector', engine_id='6b393da5-0cdf-4f13-81b8-193ed8d74348', kv_buffer_device='cuda', kv_buffer_size=1000000000.0, kv_role='kv_both', kv_rank=None, kv_parallel_size=1, kv_ip='127.0.0.1', kv_port=14579, kv_connector_extra_config={'load_async': True}, kv_connector_module_path=None, enable_permute_local_kv=False, kv_load_failure_policy='fail')}
+(APIServer pid=3502471) WARNING 05-09 16:10:55 [envs.py:1818] Unknown vLLM environment variable detected: VLLM_REPO
+(APIServer pid=3502471) WARNING 05-09 16:10:55 [envs.py:1818] Unknown vLLM environment variable detected: VLLM_BENCH_REPO
+(APIServer pid=3502471) INFO 05-09 16:10:56 [model.py:563] Resolved architecture: Qwen3ForCausalLM
+(APIServer pid=3502471) INFO 05-09 16:10:56 [model.py:1692] Using max model len 40960
+(APIServer pid=3502471) INFO 05-09 16:10:56 [scheduler.py:239] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(APIServer pid=3502471) INFO 05-09 16:10:56 [vllm.py:840] Asynchronous scheduling is enabled.
+(APIServer pid=3502471) INFO 05-09 16:10:56 [kernel.py:205] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'])
+(EngineCore pid=3502989) INFO 05-09 16:11:02 [core.py:109] Initializing a V1 LLM engine (v0.1.dev1+ge444f6278) with config: model='/mnt/afs/models/Qwen/Qwen3-8B', speculative_config=None, tokenizer='/mnt/afs/models/Qwen/Qwen3-8B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=40960, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=0, served_model_name=/mnt/afs/models/Qwen/Qwen3-8B, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::gdn_attention_core', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::kda_attention', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native']), enable_flashinfer_autotune=True, moe_backend='auto')
+(EngineCore pid=3502989) INFO 05-09 16:11:03 [nixl_utils.py:20] Setting UCX_RCACHE_MAX_UNRELEASED to '1024' to avoid a rare memory leak in UCX when using NIXL.
+(EngineCore pid=3502989) WARNING 05-09 16:11:03 [nixl_utils.py:34] NIXL is not available
+(EngineCore pid=3502989) WARNING 05-09 16:11:03 [nixl_utils.py:44] NIXL agent config is not available
+(EngineCore pid=3502989) INFO 05-09 16:11:03 [parallel_state.py:1402] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://10.119.195.75:56929 backend=nccl
+(EngineCore pid=3502989) INFO 05-09 16:11:03 [parallel_state.py:1715] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=3502989) INFO 05-09 16:11:04 [gpu_model_runner.py:4777] Starting to load model /mnt/afs/models/Qwen/Qwen3-8B...
+(EngineCore pid=3502989) INFO 05-09 16:11:04 [cuda.py:368] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=3502989) INFO 05-09 16:11:04 [flash_attn.py:646] Using FlashAttention version 3
+(EngineCore pid=3502989) <frozen importlib._bootstrap_external>:1297: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+(EngineCore pid=3502989) <frozen importlib._bootstrap_external>:1297: FutureWarning: The cuda.nvrtc module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.nvrtc module instead.
+(EngineCore pid=3502989) INFO 05-09 16:11:05 [weight_utils.py:904] Filesystem type for checkpoints: FUSE.QUARKFS_CLIENT. Checkpoint size: 15.26 GiB. Available RAM: 1411.37 GiB.
+(EngineCore pid=3502989) INFO 05-09 16:11:05 [weight_utils.py:927] Auto-prefetch is disabled because the filesystem (FUSE.QUARKFS_CLIENT) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+(EngineCore pid=3502989) Loading safetensors checkpoint shards:   0% Completed | 0/5 [00:00<?, ?it/s]
+(EngineCore pid=3502989) Loading safetensors checkpoint shards:  20% Completed | 1/5 [00:23<01:34, 23.75s/it]
+(EngineCore pid=3502989) Loading safetensors checkpoint shards:  40% Completed | 2/5 [00:48<01:12, 24.31s/it]
+(EngineCore pid=3502989) Loading safetensors checkpoint shards:  60% Completed | 3/5 [01:13<00:49, 24.52s/it]
+(EngineCore pid=3502989) Loading safetensors checkpoint shards:  80% Completed | 4/5 [01:32<00:22, 22.56s/it]
+(EngineCore pid=3502989) Loading safetensors checkpoint shards: 100% Completed | 5/5 [01:40<00:00, 17.21s/it]
+(EngineCore pid=3502989) Loading safetensors checkpoint shards: 100% Completed | 5/5 [01:40<00:00, 20.10s/it]
+(EngineCore pid=3502989) 
+(EngineCore pid=3502989) INFO 05-09 16:12:45 [default_loader.py:384] Loading weights took 100.54 seconds
+(EngineCore pid=3502989) INFO 05-09 16:12:46 [gpu_model_runner.py:4879] Model loading took 15.27 GiB memory and 101.187122 seconds
+(EngineCore pid=3502989) INFO 05-09 16:12:52 [backends.py:1069] Using cache directory: /home/lychee/.cache/vllm/torch_compile_cache/b350e93c08/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=3502989) INFO 05-09 16:12:52 [backends.py:1128] Dynamo bytecode transform time: 6.18 s
+(EngineCore pid=3502989) INFO 05-09 16:12:57 [backends.py:376] Cache the graph of compile range (1, 8192) for later use
+(EngineCore pid=3502989) INFO 05-09 16:13:02 [backends.py:391] Compiling a graph for compile range (1, 8192) takes 9.32 s
+(EngineCore pid=3502989) INFO 05-09 16:13:05 [decorators.py:668] saved AOT compiled function to /home/lychee/.cache/vllm/torch_compile_cache/torch_aot_compile/b6acca3bfb1a5dc8340fa9508c18dc82511d866804605b33ac81526518b7606e/rank_0_0/model
+(EngineCore pid=3502989) INFO 05-09 16:13:05 [monitor.py:53] torch.compile took 19.38 s in total
+(EngineCore pid=3502989) INFO 05-09 16:13:06 [monitor.py:81] Initial profiling/warmup run took 0.52 s
+(EngineCore pid=3502989) INFO 05-09 16:13:12 [utils.py:44] Connectors do not specify a kv cache layout, defaulting to NHD.
+(EngineCore pid=3502989) INFO 05-09 16:13:12 [gpu_model_runner.py:5963] Profiling CUDA graph memory: PIECEWISE=51 (largest=512), FULL=51 (largest=512)
+(EngineCore pid=3502989) INFO 05-09 16:13:13 [gpu_model_runner.py:6042] Estimated CUDA graph memory: 0.84 GiB total
+(EngineCore pid=3502989) INFO 05-09 16:13:13 [gpu_worker.py:440] Available KV cache memory: 107.26 GiB
+(EngineCore pid=3502989) INFO 05-09 16:13:13 [gpu_worker.py:455] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8940 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9060. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore pid=3502989) INFO 05-09 16:13:13 [kv_cache_utils.py:1713] GPU KV cache size: 780,992 tokens
+(EngineCore pid=3502989) INFO 05-09 16:13:13 [kv_cache_utils.py:1718] Maximum concurrency for 40,960 tokens per request: 19.07x
+(EngineCore pid=3502989) INFO 05-09 16:13:13 [factory.py:64] Creating v1 connector with name: MooncakeStoreConnector and engine_id: 6b393da5-0cdf-4f13-81b8-193ed8d74348
+(EngineCore pid=3502989) WARNING 05-09 16:13:13 [base.py:189] Initializing KVConnectorBase_V1. This API is experimental and subject to change in the future as we iterate the design.
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I0509 16:13:13.466789 3502989 client_metric.cpp:114] Client metrics enabled (default enabled)
+I0509 16:13:13.466809 3502989 client_metric.cpp:115] Client bandwidth summary enabled via MC_STORE_CLIENT_METRIC_BANDWIDTH
+I0509 16:13:13.468853 3502989 client_service.cpp:68] client_id=5282455120178753749-7381768665439560578
+I0509 16:13:13.468861 3502989 client_service.cpp:76] Client metrics enabled but reporting disabled (interval=0)
+I0509 16:13:13.469904 3502989 client_service.cpp:589] Storage root directory is not set. persisting data is disabled.
+I0509 16:13:13.469944 3502989 transfer_engine_impl.cpp:757] Metrics reporting is disabled (set MC_TE_METRIC=1 to enable)
+I0509 16:13:13.469964 3502989 transfer_engine_impl.cpp:107] Transfer Engine parseHostNameWithPort. server_name: 10.119.195.75 port: 14017
+I0509 16:13:13.473363 3502989 transfer_metadata_plugin.cpp:1219] Found active interface eth10 with IP 100.76.128.11
+I0509 16:13:13.473380 3502989 transfer_metadata_plugin.cpp:1219] Found active interface eth11 with IP 100.76.144.11
+I0509 16:13:13.473383 3502989 transfer_metadata_plugin.cpp:1219] Found active interface eth12 with IP 100.76.152.11
+I0509 16:13:13.473387 3502989 transfer_metadata_plugin.cpp:1219] Found active interface eth13 with IP 100.76.132.11
+I0509 16:13:13.473388 3502989 transfer_metadata_plugin.cpp:1219] Found active interface eth14 with IP 100.76.136.11
+I0509 16:13:13.473392 3502989 transfer_metadata_plugin.cpp:1219] Found active interface eth15 with IP 100.76.148.11
+I0509 16:13:13.473393 3502989 transfer_metadata_plugin.cpp:1219] Found active interface eth16 with IP 100.76.156.11
+I0509 16:13:13.473397 3502989 transfer_metadata_plugin.cpp:1219] Found active interface eth17 with IP 100.76.140.11
+I0509 16:13:13.473398 3502989 transfer_metadata_plugin.cpp:1219] Found active interface docker0 with IP 172.17.0.1
+I0509 16:13:13.473402 3502989 transfer_metadata_plugin.cpp:1219] Found active interface bond1 with IP 10.119.195.75
+I0509 16:13:13.473404 3502989 transfer_metadata_plugin.cpp:1219] Found active interface bond0 with IP 10.119.187.75
+I0509 16:13:13.473418 3502989 transfer_engine_impl.cpp:174] Transfer Engine RPC using new RPC mapping, listening on 100.76.128.11:15283
+I0509 16:13:13.474619 3502989 client_service.cpp:440] Transfer engine auto discovery is disabled for protocol: rdma
+I0509 16:13:13.474624 3502989 client_service.cpp:452] Using specified RDMA devices: mlx5_0
+I0509 16:13:13.534827 3502989 topology.cpp:124] Device mlx5_0 port 1 is available
+I0509 16:13:13.535710 3502989 client_service.cpp:462] Topology discovery complete with specified devices. Found 1 HCAs
+I0509 16:13:13.535718 3502989 rdma_transport.cpp:63] [RDMA] Relaxed ordering disabled via MC_IB_PCI_RELAXED_ORDERING=0. Falling back to strict ordering.
+I0509 16:13:13.535737 3502989 rdma_context.cpp:77] Using SIEVE endpoint store
+I0509 16:13:13.558684 3502989 rdma_context.cpp:610] Find best gid index: 3 on mlx5_0/ (network state: with network device)
+I0509 16:13:13.559857 3502989 rdma_context.cpp:140] RDMA device: mlx5_0, LID: 0, GID: (GID_Index 3) 00:00:00:00:00:00:00:00:00:00:ff:ff:64:4c:80:0b
+E0509 16:13:13.560281 3502989 transfer_metadata_plugin.cpp:290] GET http://127.0.0.1:9090/metadata?key=mooncake%2Fram%2F10.119.195.75%3A14017 http=404 body: metadata not found
+W0509 16:13:13.560285 3502989 transfer_metadata.cpp:880] Failed to retrieve segment descriptor, name 10.119.195.75:14017
+I0509 16:13:13.560985 3502989 transfer_task.cpp:439] MC_STORE_MEMCPY not set, auto-detected: non-TCP transport available, memcpy disabled
+I0509 16:13:13.560992 3502989 real_client.cpp:611] Successfully created client on port 14017 after 1 attempt(s)
+I0509 16:13:13.562652 3502989 real_client.cpp:639] Registering local memory: 1073741824 bytes
+I0509 16:13:13.806846 3502989 real_client.cpp:706] Mounting segment: 85899345920 bytes, 85899345920 of 85899345920
+(EngineCore pid=3502989) INFO 05-09 16:13:17 [mooncake_store_worker.py:885] Registering KV_Caches. use_mla: False, shape torch.Size([2, 12203, 64, 8, 128]), num_blocks: 12203, block_len: [131072], per_key_bytes: 9437184, num_segments: 72
+(EngineCore pid=3502989) 2026-05-09 16:13:17,834 - INFO - autotuner.py:457 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(EngineCore pid=3502989) 2026-05-09 16:13:17,845 - INFO - autotuner.py:466 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(EngineCore pid=3502989) Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   6%|▌         | 3/51 [00:00<00:01, 26.37it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  12%|█▏        | 6/51 [00:00<00:01, 25.95it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  18%|█▊        | 9/51 [00:00<00:01, 25.14it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  24%|██▎       | 12/51 [00:00<00:01, 24.86it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  29%|██▉       | 15/51 [00:00<00:01, 24.62it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  35%|███▌      | 18/51 [00:00<00:01, 24.75it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  41%|████      | 21/51 [00:00<00:01, 24.79it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  47%|████▋     | 24/51 [00:00<00:01, 24.25it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  53%|█████▎    | 27/51 [00:01<00:00, 24.30it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  59%|█████▉    | 30/51 [00:01<00:00, 24.42it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  65%|██████▍   | 33/51 [00:01<00:00, 24.03it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  71%|███████   | 36/51 [00:01<00:00, 23.67it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  76%|███████▋  | 39/51 [00:01<00:00, 23.10it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  82%|████████▏ | 42/51 [00:01<00:00, 22.87it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  88%|████████▊ | 45/51 [00:01<00:00, 22.56it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  94%|█████████▍| 48/51 [00:02<00:00, 22.44it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 51/51 [00:02<00:00, 22.91it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 51/51 [00:02<00:00, 23.78it/s]
+(EngineCore pid=3502989) Capturing CUDA graphs (decode, FULL):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (decode, FULL):   8%|▊         | 4/51 [00:00<00:01, 33.53it/s]Capturing CUDA graphs (decode, FULL):  16%|█▌        | 8/51 [00:00<00:01, 34.52it/s]Capturing CUDA graphs (decode, FULL):  24%|██▎       | 12/51 [00:00<00:01, 35.78it/s]Capturing CUDA graphs (decode, FULL):  31%|███▏      | 16/51 [00:00<00:00, 37.32it/s]Capturing CUDA graphs (decode, FULL):  39%|███▉      | 20/51 [00:00<00:00, 37.99it/s]Capturing CUDA graphs (decode, FULL):  47%|████▋     | 24/51 [00:00<00:00, 38.52it/s]Capturing CUDA graphs (decode, FULL):  55%|█████▍    | 28/51 [00:00<00:00, 38.93it/s]Capturing CUDA graphs (decode, FULL):  63%|██████▎   | 32/51 [00:00<00:00, 39.21it/s]Capturing CUDA graphs (decode, FULL):  71%|███████   | 36/51 [00:00<00:00, 39.13it/s]Capturing CUDA graphs (decode, FULL):  78%|███████▊  | 40/51 [00:01<00:00, 39.16it/s]Capturing CUDA graphs (decode, FULL):  86%|████████▋ | 44/51 [00:01<00:00, 39.19it/s]Capturing CUDA graphs (decode, FULL):  94%|█████████▍| 48/51 [00:01<00:00, 39.37it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 51/51 [00:01<00:00, 38.50it/s]
+(EngineCore pid=3502989) INFO 05-09 16:13:21 [gpu_model_runner.py:6133] Graph capturing finished in 4 secs, took 0.97 GiB
+(EngineCore pid=3502989) INFO 05-09 16:13:21 [gpu_worker.py:599] CUDA graph pool memory: 0.97 GiB (actual), 0.84 GiB (estimated), difference: 0.12 GiB (12.9%).
+(EngineCore pid=3502989) INFO 05-09 16:13:21 [core.py:299] init engine (profile, create kv cache, warmup model) took 35.73 s (compilation: 19.38 s)
+(EngineCore pid=3502989) INFO 05-09 16:13:22 [factory.py:64] Creating v1 connector with name: MooncakeStoreConnector and engine_id: 6b393da5-0cdf-4f13-81b8-193ed8d74348
+(EngineCore pid=3502989) WARNING 05-09 16:13:22 [base.py:189] Initializing KVConnectorBase_V1. This API is experimental and subject to change in the future as we iterate the design.
+(EngineCore pid=3502989) INFO 05-09 16:13:22 [vllm.py:840] Asynchronous scheduling is enabled.
+(EngineCore pid=3502989) INFO 05-09 16:13:22 [kernel.py:205] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'])
+(APIServer pid=3502471) INFO 05-09 16:13:22 [api_server.py:598] Supported tasks: ['generate']
+(APIServer pid=3502471) WARNING 05-09 16:13:22 [model.py:1449] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 0.6, 'top_k': 20, 'top_p': 0.95}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=3502471) INFO 05-09 16:13:23 [hf.py:314] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=3502471) INFO 05-09 16:13:23 [api_server.py:602] Starting vLLM server on http://0.0.0.0:8193
+(APIServer pid=3502471) INFO 05-09 16:13:23 [launcher.py:37] Available routes are:
+(APIServer pid=3502471) INFO 05-09 16:13:23 [launcher.py:46] Route: /openapi.json, Methods: GET, HEAD
+(APIServer pid=3502471) INFO 05-09 16:13:23 [launcher.py:46] Route: /docs, Methods: GET, HEAD
+(APIServer pid=3502471) INFO 05-09 16:13:23 [launcher.py:46] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+(APIServer pid=3502471) INFO 05-09 16:13:23 [launcher.py:46] Route: /redoc, Methods: GET, HEAD
+(APIServer pid=3502471) INFO 05-09 16:13:23 [launcher.py:46] Route: /tokenize, Methods: POST
+(APIServer pid=3502471) INFO 05-09 16:13:23 [launcher.py:46] Route: /detokenize, Methods: POST
+(APIServer pid=3502471) INFO 05-09 16:13:23 [launcher.py:46] Route: /load, Methods: GET
+(APIServer pid=3502471) INFO 05-09 16:13:23 [launcher.py:46] Route: /version, Methods: GET
+(APIServer pid=3502471) INFO 05-09 16:13:23 [launcher.py:46] Route: /health, Methods: GET
+(APIServer pid=3502471) INFO 05-09 16:13:23 [launcher.py:46] Route: /metrics, Methods: GET
+(APIServer pid=3502471) INFO 05-09 16:13:23 [launcher.py:46] Route: /v1/models, Methods: GET
+(APIServer pid=3502471) INFO 05-09 16:13:23 [launcher.py:46] Route: /ping, Methods: GET
+(APIServer pid=3502471) INFO 05-09 16:13:23 [launcher.py:46] Route: /ping, Methods: POST
+(APIServer pid=3502471) INFO 05-09 16:13:23 [launcher.py:46] Route: /invocations, Methods: POST
+(APIServer pid=3502471) INFO 05-09 16:13:23 [launcher.py:46] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=3502471) INFO 05-09 16:13:23 [launcher.py:46] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=3502471) INFO 05-09 16:13:23 [launcher.py:46] Route: /v1/responses, Methods: POST
+(APIServer pid=3502471) INFO 05-09 16:13:23 [launcher.py:46] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=3502471) INFO 05-09 16:13:23 [launcher.py:46] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=3502471) INFO 05-09 16:13:23 [launcher.py:46] Route: /v1/completions, Methods: POST
+(APIServer pid=3502471) INFO 05-09 16:13:23 [launcher.py:46] Route: /v1/messages, Methods: POST
+(APIServer pid=3502471) INFO 05-09 16:13:23 [launcher.py:46] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=3502471) INFO 05-09 16:13:23 [launcher.py:46] Route: /inference/v1/generate, Methods: POST
+(APIServer pid=3502471) INFO 05-09 16:13:23 [launcher.py:46] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=3502471) INFO 05-09 16:13:23 [launcher.py:46] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=3502471) INFO 05-09 16:13:23 [launcher.py:46] Route: /generative_scoring, Methods: POST
+(APIServer pid=3502471) INFO 05-09 16:13:23 [launcher.py:46] Route: /v1/chat/completions/render, Methods: POST
+(APIServer pid=3502471) INFO 05-09 16:13:23 [launcher.py:46] Route: /v1/completions/render, Methods: POST
+(APIServer pid=3502471) INFO:     Started server process [3502471]
+(APIServer pid=3502471) INFO:     Waiting for application startup.
+(APIServer pid=3502471) INFO:     Application startup complete.
+(APIServer pid=3502471) INFO 05-09 16:13:33 [loggers.py:271] Engine 000: Avg prompt throughput: 5444.9 tokens/s, Avg generation throughput: 28.0 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 7.8%, Prefix cache hit rate: 5.6%, External prefix cache hit rate: 0.0%
+(APIServer pid=3502471) INFO 05-09 16:13:33 [metrics.py:103] KV Transfer metrics: save_exists_count=12, save_exists_avg_ms=0.651, save_exists_p90_ms=2.003, save_exists_total_keys=1778, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=12, save_put_avg_ms=54.574, save_put_p90_ms=86.983, save_put_total_keys=940, save_put_total_bytes=8870952960, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:13:43 [loggers.py:271] Engine 000: Avg prompt throughput: 3222.2 tokens/s, Avg generation throughput: 505.3 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 12.0%, Prefix cache hit rate: 45.5%, External prefix cache hit rate: 30.4%
+(APIServer pid=3502471) INFO 05-09 16:13:43 [metrics.py:103] KV Transfer metrics: load_get_count=5, load_get_avg_ms=53.624, load_get_p90_ms=119.342, load_get_total_keys=631, load_get_total_bytes=5954863104, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=15, save_exists_avg_ms=0.316, save_exists_p90_ms=0.491, save_exists_total_keys=3895, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=10, save_put_avg_ms=39.225, save_put_p90_ms=63.423, save_put_total_keys=536, save_put_total_bytes=5058330624, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:13:53 [loggers.py:271] Engine 000: Avg prompt throughput: 1106.7 tokens/s, Avg generation throughput: 462.4 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 14.0%, Prefix cache hit rate: 52.5%, External prefix cache hit rate: 38.5%
+(APIServer pid=3502471) INFO 05-09 16:13:53 [metrics.py:103] KV Transfer metrics: load_get_count=3, load_get_avg_ms=38.674, load_get_p90_ms=90.319, load_get_total_keys=381, load_get_total_bytes=3595567104, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=8, save_exists_avg_ms=1.206, save_exists_p90_ms=6.966, save_exists_total_keys=2621, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=5, save_put_avg_ms=27.178, save_put_p90_ms=52.269, save_put_total_keys=187, save_put_total_bytes=1764753408, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:14:03 [loggers.py:271] Engine 000: Avg prompt throughput: 930.8 tokens/s, Avg generation throughput: 435.6 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 15.5%, Prefix cache hit rate: 64.0%, External prefix cache hit rate: 47.1%
+(APIServer pid=3502471) INFO 05-09 16:14:03 [metrics.py:103] KV Transfer metrics: load_get_count=4, load_get_avg_ms=55.578, load_get_p90_ms=145.258, load_get_total_keys=559, load_get_total_bytes=5275385856, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=14, save_exists_avg_ms=0.446, save_exists_p90_ms=0.801, save_exists_total_keys=5111, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=10, save_put_avg_ms=10.853, save_put_p90_ms=13.948, save_put_total_keys=149, save_put_total_bytes=1406140416, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:14:13 [loggers.py:271] Engine 000: Avg prompt throughput: 1600.8 tokens/s, Avg generation throughput: 403.5 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 16.7%, Prefix cache hit rate: 72.3%, External prefix cache hit rate: 45.4%
+(APIServer pid=3502471) INFO 05-09 16:14:13 [metrics.py:103] KV Transfer metrics: load_get_count=5, load_get_avg_ms=9.721, load_get_p90_ms=35.511, load_get_total_keys=106, load_get_total_bytes=1000341504, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=15, save_exists_avg_ms=0.473, save_exists_p90_ms=0.692, save_exists_total_keys=5914, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=10, save_put_avg_ms=18.588, save_put_p90_ms=38.17, save_put_total_keys=261, save_put_total_bytes=2463105024, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:14:23 [loggers.py:271] Engine 000: Avg prompt throughput: 365.0 tokens/s, Avg generation throughput: 404.0 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 18.2%, Prefix cache hit rate: 75.0%, External prefix cache hit rate: 46.4%
+(APIServer pid=3502471) INFO 05-09 16:14:23 [metrics.py:103] KV Transfer metrics: load_get_count=3, load_get_avg_ms=17.213, load_get_p90_ms=35.143, load_get_total_keys=171, load_get_total_bytes=1613758464, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=8, save_exists_avg_ms=0.777, save_exists_p90_ms=3.04, save_exists_total_keys=3465, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=5, save_put_avg_ms=9.077, save_put_p90_ms=20.019, save_put_total_keys=62, save_put_total_bytes=585105408, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:14:33 [loggers.py:271] Engine 000: Avg prompt throughput: 949.7 tokens/s, Avg generation throughput: 387.1 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 18.6%, Prefix cache hit rate: 79.4%, External prefix cache hit rate: 46.2%
+(APIServer pid=3502471) INFO 05-09 16:14:33 [metrics.py:103] KV Transfer metrics: load_get_count=3, load_get_avg_ms=5.994, load_get_p90_ms=10.303, load_get_total_keys=58, load_get_total_bytes=547356672, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=13, save_exists_avg_ms=0.555, save_exists_p90_ms=0.771, save_exists_total_keys=5934, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=10, save_put_avg_ms=12.956, save_put_p90_ms=26.249, save_put_total_keys=176, save_put_total_bytes=1660944384, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:14:43 [loggers.py:271] Engine 000: Avg prompt throughput: 417.5 tokens/s, Avg generation throughput: 385.3 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 19.4%, Prefix cache hit rate: 81.7%, External prefix cache hit rate: 45.5%
+(APIServer pid=3502471) INFO 05-09 16:14:43 [metrics.py:103] KV Transfer metrics: save_exists_count=6, save_exists_avg_ms=0.696, save_exists_p90_ms=0.934, save_exists_total_keys=2840, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=6, save_put_avg_ms=10.453, save_put_p90_ms=23.504, save_put_total_keys=86, save_put_total_bytes=811597824, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:14:53 [loggers.py:271] Engine 000: Avg prompt throughput: 302.0 tokens/s, Avg generation throughput: 384.1 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 19.8%, Prefix cache hit rate: 84.3%, External prefix cache hit rate: 45.6%
+(APIServer pid=3502471) INFO 05-09 16:14:53 [metrics.py:103] KV Transfer metrics: load_get_count=1, load_get_avg_ms=14.695, load_get_p90_ms=14.695, load_get_total_keys=48, load_get_total_bytes=452984832, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=10, save_exists_avg_ms=0.661, save_exists_p90_ms=0.832, save_exists_total_keys=4906, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=9, save_put_avg_ms=7.464, save_put_p90_ms=11.691, save_put_total_keys=91, save_put_total_bytes=858783744, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:15:03 [loggers.py:271] Engine 000: Avg prompt throughput: 320.1 tokens/s, Avg generation throughput: 382.7 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 20.4%, Prefix cache hit rate: 85.3%, External prefix cache hit rate: 46.4%
+(APIServer pid=3502471) INFO 05-09 16:15:03 [metrics.py:103] KV Transfer metrics: load_get_count=3, load_get_avg_ms=10.919, load_get_p90_ms=21.326, load_get_total_keys=107, load_get_total_bytes=1009778688, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=9, save_exists_avg_ms=0.655, save_exists_p90_ms=0.951, save_exists_total_keys=4538, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=6, save_put_avg_ms=8.68, save_put_p90_ms=10.78, save_put_total_keys=71, save_put_total_bytes=670040064, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:15:13 [loggers.py:271] Engine 000: Avg prompt throughput: 978.6 tokens/s, Avg generation throughput: 350.1 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 22.7%, Prefix cache hit rate: 86.4%, External prefix cache hit rate: 47.3%
+(APIServer pid=3502471) INFO 05-09 16:15:13 [metrics.py:103] KV Transfer metrics: load_get_count=4, load_get_avg_ms=16.288, load_get_p90_ms=57.11, load_get_total_keys=213, load_get_total_bytes=2010120192, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=13, save_exists_avg_ms=0.638, save_exists_p90_ms=0.87, save_exists_total_keys=7242, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=9, save_put_avg_ms=14.354, save_put_p90_ms=41.059, save_put_total_keys=180, save_put_total_bytes=1698693120, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) ERROR:    Exception in ASGI application
+(APIServer pid=3502471) Traceback (most recent call last):
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 421, in run_asgi
+(APIServer pid=3502471)     result = await app(  # type: ignore[func-returns-value]
+(APIServer pid=3502471)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 56, in __call__
+(APIServer pid=3502471)     return await self.app(scope, receive, send)
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/applications.py", line 1159, in __call__
+(APIServer pid=3502471)     await super().__call__(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/applications.py", line 107, in __call__
+(APIServer pid=3502471)     await self.middleware_stack(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 186, in __call__
+(APIServer pid=3502471)     raise exc
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+(APIServer pid=3502471)     await self.app(scope, receive, _send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 87, in __call__
+(APIServer pid=3502471)     await self.app(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/prometheus_fastapi_instrumentator/middleware.py", line 177, in __call__
+(APIServer pid=3502471)     raise exc
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/prometheus_fastapi_instrumentator/middleware.py", line 175, in __call__
+(APIServer pid=3502471)     await self.app(scope, receive, send_wrapper)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+(APIServer pid=3502471)     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+(APIServer pid=3502471)     raise exc
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+(APIServer pid=3502471)     await app(scope, receive, sender)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+(APIServer pid=3502471)     await self.app(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/routing.py", line 716, in __call__
+(APIServer pid=3502471)     await self.middleware_stack(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/routing.py", line 736, in app
+(APIServer pid=3502471)     await route.handle(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/routing.py", line 290, in handle
+(APIServer pid=3502471)     await self.app(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 134, in app
+(APIServer pid=3502471)     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+(APIServer pid=3502471)     raise exc
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+(APIServer pid=3502471)     await app(scope, receive, sender)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 120, in app
+(APIServer pid=3502471)     response = await f(request)
+(APIServer pid=3502471)                ^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 674, in app
+(APIServer pid=3502471)     raw_response = await run_endpoint_function(
+(APIServer pid=3502471)                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 328, in run_endpoint_function
+(APIServer pid=3502471)     return await dependant.call(**values)
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/utils.py", line 95, in wrapper
+(APIServer pid=3502471)     return handler_task.result()
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/utils.py", line 116, in wrapper
+(APIServer pid=3502471)     return await func(*args, **kwargs)
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/openai/chat_completion/api_router.py", line 61, in create_chat_completion
+(APIServer pid=3502471)     generator = await handler.create_chat_completion(request, raw_request)
+(APIServer pid=3502471)                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/openai/chat_completion/serving.py", line 248, in create_chat_completion
+(APIServer pid=3502471)     result = await self.render_chat_request(request)
+(APIServer pid=3502471)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/openai/chat_completion/serving.py", line 224, in render_chat_request
+(APIServer pid=3502471)     return await self.openai_serving_render.render_chat(request)
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/serve/render/serving.py", line 249, in render_chat
+(APIServer pid=3502471)     conversation, engine_inputs = await self.preprocess_chat(
+(APIServer pid=3502471)                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/serve/render/serving.py", line 557, in preprocess_chat
+(APIServer pid=3502471)     (conversation,), (engine_input,) = await renderer.render_chat_async(
+(APIServer pid=3502471)                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/base.py", line 1030, in render_chat_async
+(APIServer pid=3502471)     tok_prompts = await self.tokenize_prompts_async(dict_prompts, tok_params)
+(APIServer pid=3502471)                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/base.py", line 592, in tokenize_prompts_async
+(APIServer pid=3502471)     return await asyncio.gather(
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/base.py", line 585, in tokenize_prompt_async
+(APIServer pid=3502471)     return await self._tokenize_singleton_prompt_async(prompt, params)
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/base.py", line 518, in _tokenize_singleton_prompt_async
+(APIServer pid=3502471)     return params.apply_post_tokenization(self.tokenizer, prompt)  # type: ignore[arg-type]
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/params.py", line 455, in apply_post_tokenization
+(APIServer pid=3502471)     prompt["prompt_token_ids"] = self._validate_tokens(  # type: ignore[typeddict-unknown-key]
+(APIServer pid=3502471)                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/params.py", line 439, in _validate_tokens
+(APIServer pid=3502471)     tokens = validator(tokenizer, tokens)
+(APIServer pid=3502471)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/params.py", line 418, in _token_len_check
+(APIServer pid=3502471)     raise VLLMValidationError(
+(APIServer pid=3502471) vllm.exceptions.VLLMValidationError: This model's maximum context length is 40960 tokens. However, you requested 512 output tokens and your prompt contains at least 40449 input tokens, for a total of at least 40961 tokens. Please reduce the length of the input prompt or the number of requested output tokens. (parameter=input_tokens, value=40449)
+(APIServer pid=3502471) INFO 05-09 16:15:23 [loggers.py:271] Engine 000: Avg prompt throughput: 274.2 tokens/s, Avg generation throughput: 345.4 tokens/s, Running: 4 reqs, Waiting: 0 reqs, GPU KV cache usage: 17.8%, Prefix cache hit rate: 87.0%, External prefix cache hit rate: 47.8%
+(APIServer pid=3502471) INFO 05-09 16:15:23 [metrics.py:103] KV Transfer metrics: load_get_count=2, load_get_avg_ms=13.939, load_get_p90_ms=25.58, load_get_total_keys=90, load_get_total_bytes=849346560, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=7, save_exists_avg_ms=0.674, save_exists_p90_ms=0.987, save_exists_total_keys=3780, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=5, save_put_avg_ms=8.825, save_put_p90_ms=16.588, save_put_total_keys=58, save_put_total_bytes=547356672, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:15:33 [loggers.py:271] Engine 000: Avg prompt throughput: 2199.6 tokens/s, Avg generation throughput: 335.9 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 17.3%, Prefix cache hit rate: 86.6%, External prefix cache hit rate: 47.2%
+(APIServer pid=3502471) INFO 05-09 16:15:33 [metrics.py:103] KV Transfer metrics: load_get_count=2, load_get_avg_ms=36.41, load_get_p90_ms=55.762, load_get_total_keys=243, load_get_total_bytes=2293235712, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=10, save_exists_avg_ms=0.68, save_exists_p90_ms=0.975, save_exists_total_keys=4244, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=8, save_put_avg_ms=32.4, save_put_p90_ms=90.949, save_put_total_keys=363, save_put_total_bytes=3425697792, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:15:43 [loggers.py:271] Engine 000: Avg prompt throughput: 3204.2 tokens/s, Avg generation throughput: 409.2 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 14.9%, Prefix cache hit rate: 85.8%, External prefix cache hit rate: 45.8%
+(APIServer pid=3502471) INFO 05-09 16:15:43 [metrics.py:103] KV Transfer metrics: load_get_count=3, load_get_avg_ms=30.607, load_get_p90_ms=62.038, load_get_total_keys=288, load_get_total_bytes=2717908992, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=13, save_exists_avg_ms=0.778, save_exists_p90_ms=0.881, save_exists_total_keys=4888, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=10, save_put_avg_ms=36.684, save_put_p90_ms=85.678, save_put_total_keys=521, save_put_total_bytes=4916772864, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) ERROR:    Exception in ASGI application
+(APIServer pid=3502471) Traceback (most recent call last):
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 421, in run_asgi
+(APIServer pid=3502471)     result = await app(  # type: ignore[func-returns-value]
+(APIServer pid=3502471)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 56, in __call__
+(APIServer pid=3502471)     return await self.app(scope, receive, send)
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/applications.py", line 1159, in __call__
+(APIServer pid=3502471)     await super().__call__(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/applications.py", line 107, in __call__
+(APIServer pid=3502471)     await self.middleware_stack(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 186, in __call__
+(APIServer pid=3502471)     raise exc
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+(APIServer pid=3502471)     await self.app(scope, receive, _send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 87, in __call__
+(APIServer pid=3502471)     await self.app(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/prometheus_fastapi_instrumentator/middleware.py", line 177, in __call__
+(APIServer pid=3502471)     raise exc
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/prometheus_fastapi_instrumentator/middleware.py", line 175, in __call__
+(APIServer pid=3502471)     await self.app(scope, receive, send_wrapper)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+(APIServer pid=3502471)     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+(APIServer pid=3502471)     raise exc
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+(APIServer pid=3502471)     await app(scope, receive, sender)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+(APIServer pid=3502471)     await self.app(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/routing.py", line 716, in __call__
+(APIServer pid=3502471)     await self.middleware_stack(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/routing.py", line 736, in app
+(APIServer pid=3502471)     await route.handle(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/routing.py", line 290, in handle
+(APIServer pid=3502471)     await self.app(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 134, in app
+(APIServer pid=3502471)     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+(APIServer pid=3502471)     raise exc
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+(APIServer pid=3502471)     await app(scope, receive, sender)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 120, in app
+(APIServer pid=3502471)     response = await f(request)
+(APIServer pid=3502471)                ^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 674, in app
+(APIServer pid=3502471)     raw_response = await run_endpoint_function(
+(APIServer pid=3502471)                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 328, in run_endpoint_function
+(APIServer pid=3502471)     return await dependant.call(**values)
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/utils.py", line 95, in wrapper
+(APIServer pid=3502471)     return handler_task.result()
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/utils.py", line 116, in wrapper
+(APIServer pid=3502471)     return await func(*args, **kwargs)
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/openai/chat_completion/api_router.py", line 61, in create_chat_completion
+(APIServer pid=3502471)     generator = await handler.create_chat_completion(request, raw_request)
+(APIServer pid=3502471)                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/openai/chat_completion/serving.py", line 248, in create_chat_completion
+(APIServer pid=3502471)     result = await self.render_chat_request(request)
+(APIServer pid=3502471)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/openai/chat_completion/serving.py", line 224, in render_chat_request
+(APIServer pid=3502471)     return await self.openai_serving_render.render_chat(request)
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/serve/render/serving.py", line 249, in render_chat
+(APIServer pid=3502471)     conversation, engine_inputs = await self.preprocess_chat(
+(APIServer pid=3502471)                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/serve/render/serving.py", line 557, in preprocess_chat
+(APIServer pid=3502471)     (conversation,), (engine_input,) = await renderer.render_chat_async(
+(APIServer pid=3502471)                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/base.py", line 1030, in render_chat_async
+(APIServer pid=3502471)     tok_prompts = await self.tokenize_prompts_async(dict_prompts, tok_params)
+(APIServer pid=3502471)                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/base.py", line 592, in tokenize_prompts_async
+(APIServer pid=3502471)     return await asyncio.gather(
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/base.py", line 585, in tokenize_prompt_async
+(APIServer pid=3502471)     return await self._tokenize_singleton_prompt_async(prompt, params)
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/base.py", line 518, in _tokenize_singleton_prompt_async
+(APIServer pid=3502471)     return params.apply_post_tokenization(self.tokenizer, prompt)  # type: ignore[arg-type]
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/params.py", line 455, in apply_post_tokenization
+(APIServer pid=3502471)     prompt["prompt_token_ids"] = self._validate_tokens(  # type: ignore[typeddict-unknown-key]
+(APIServer pid=3502471)                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/params.py", line 439, in _validate_tokens
+(APIServer pid=3502471)     tokens = validator(tokenizer, tokens)
+(APIServer pid=3502471)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/params.py", line 418, in _token_len_check
+(APIServer pid=3502471)     raise VLLMValidationError(
+(APIServer pid=3502471) vllm.exceptions.VLLMValidationError: This model's maximum context length is 40960 tokens. However, you requested 512 output tokens and your prompt contains at least 40449 input tokens, for a total of at least 40961 tokens. Please reduce the length of the input prompt or the number of requested output tokens. (parameter=input_tokens, value=40449)
+(APIServer pid=3502471) INFO 05-09 16:15:53 [loggers.py:271] Engine 000: Avg prompt throughput: 2722.5 tokens/s, Avg generation throughput: 406.7 tokens/s, Running: 4 reqs, Waiting: 0 reqs, GPU KV cache usage: 12.2%, Prefix cache hit rate: 85.7%, External prefix cache hit rate: 43.8%
+(APIServer pid=3502471) INFO 05-09 16:15:53 [metrics.py:103] KV Transfer metrics: load_get_count=2, load_get_avg_ms=15.561, load_get_p90_ms=30.052, load_get_total_keys=99, load_get_total_bytes=934281216, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=11, save_exists_avg_ms=0.467, save_exists_p90_ms=0.831, save_exists_total_keys=4041, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=9, save_put_avg_ms=36.243, save_put_p90_ms=86.422, save_put_total_keys=453, save_put_total_bytes=4275044352, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:16:03 [loggers.py:271] Engine 000: Avg prompt throughput: 3627.8 tokens/s, Avg generation throughput: 397.5 tokens/s, Running: 4 reqs, Waiting: 0 reqs, GPU KV cache usage: 10.9%, Prefix cache hit rate: 84.4%, External prefix cache hit rate: 43.5%
+(APIServer pid=3502471) INFO 05-09 16:16:03 [metrics.py:103] KV Transfer metrics: load_get_count=4, load_get_avg_ms=30.839, load_get_p90_ms=58.186, load_get_total_keys=410, load_get_total_bytes=3869245440, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=12, save_exists_avg_ms=0.855, save_exists_p90_ms=2.448, save_exists_total_keys=4110, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=8, save_put_avg_ms=51.276, save_put_p90_ms=85.988, save_put_total_keys=580, save_put_total_bytes=5473566720, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:16:13 [loggers.py:271] Engine 000: Avg prompt throughput: 1363.6 tokens/s, Avg generation throughput: 388.0 tokens/s, Running: 4 reqs, Waiting: 0 reqs, GPU KV cache usage: 15.6%, Prefix cache hit rate: 84.8%, External prefix cache hit rate: 43.4%
+(APIServer pid=3502471) INFO 05-09 16:16:13 [metrics.py:103] KV Transfer metrics: load_get_count=3, load_get_avg_ms=14.757, load_get_p90_ms=20.38, load_get_total_keys=147, load_get_total_bytes=1387266048, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=11, save_exists_avg_ms=0.743, save_exists_p90_ms=0.968, save_exists_total_keys=4848, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=8, save_put_avg_ms=20.785, save_put_p90_ms=51.676, save_put_total_keys=233, save_put_total_bytes=2198863872, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:16:23 [loggers.py:271] Engine 000: Avg prompt throughput: 512.3 tokens/s, Avg generation throughput: 390.1 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 19.9%, Prefix cache hit rate: 85.6%, External prefix cache hit rate: 43.5%
+(APIServer pid=3502471) INFO 05-09 16:16:23 [metrics.py:103] KV Transfer metrics: load_get_count=1, load_get_avg_ms=20.922, load_get_p90_ms=20.922, load_get_total_keys=69, load_get_total_bytes=651165696, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=9, save_exists_avg_ms=0.718, save_exists_p90_ms=0.93, save_exists_total_keys=4376, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=8, save_put_avg_ms=10.629, save_put_p90_ms=23.567, save_put_total_keys=117, save_put_total_bytes=1104150528, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) ERROR:    Exception in ASGI application
+(APIServer pid=3502471) Traceback (most recent call last):
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 421, in run_asgi
+(APIServer pid=3502471)     result = await app(  # type: ignore[func-returns-value]
+(APIServer pid=3502471)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 56, in __call__
+(APIServer pid=3502471)     return await self.app(scope, receive, send)
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/applications.py", line 1159, in __call__
+(APIServer pid=3502471)     await super().__call__(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/applications.py", line 107, in __call__
+(APIServer pid=3502471)     await self.middleware_stack(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 186, in __call__
+(APIServer pid=3502471)     raise exc
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+(APIServer pid=3502471)     await self.app(scope, receive, _send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 87, in __call__
+(APIServer pid=3502471)     await self.app(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/prometheus_fastapi_instrumentator/middleware.py", line 177, in __call__
+(APIServer pid=3502471)     raise exc
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/prometheus_fastapi_instrumentator/middleware.py", line 175, in __call__
+(APIServer pid=3502471)     await self.app(scope, receive, send_wrapper)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+(APIServer pid=3502471)     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+(APIServer pid=3502471)     raise exc
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+(APIServer pid=3502471)     await app(scope, receive, sender)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+(APIServer pid=3502471)     await self.app(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/routing.py", line 716, in __call__
+(APIServer pid=3502471)     await self.middleware_stack(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/routing.py", line 736, in app
+(APIServer pid=3502471)     await route.handle(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/routing.py", line 290, in handle
+(APIServer pid=3502471)     await self.app(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 134, in app
+(APIServer pid=3502471)     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+(APIServer pid=3502471)     raise exc
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+(APIServer pid=3502471)     await app(scope, receive, sender)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 120, in app
+(APIServer pid=3502471)     response = await f(request)
+(APIServer pid=3502471)                ^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 674, in app
+(APIServer pid=3502471)     raw_response = await run_endpoint_function(
+(APIServer pid=3502471)                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 328, in run_endpoint_function
+(APIServer pid=3502471)     return await dependant.call(**values)
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/utils.py", line 95, in wrapper
+(APIServer pid=3502471)     return handler_task.result()
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/utils.py", line 116, in wrapper
+(APIServer pid=3502471)     return await func(*args, **kwargs)
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/openai/chat_completion/api_router.py", line 61, in create_chat_completion
+(APIServer pid=3502471)     generator = await handler.create_chat_completion(request, raw_request)
+(APIServer pid=3502471)                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/openai/chat_completion/serving.py", line 248, in create_chat_completion
+(APIServer pid=3502471)     result = await self.render_chat_request(request)
+(APIServer pid=3502471)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/openai/chat_completion/serving.py", line 224, in render_chat_request
+(APIServer pid=3502471)     return await self.openai_serving_render.render_chat(request)
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/serve/render/serving.py", line 249, in render_chat
+(APIServer pid=3502471)     conversation, engine_inputs = await self.preprocess_chat(
+(APIServer pid=3502471)                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/serve/render/serving.py", line 557, in preprocess_chat
+(APIServer pid=3502471)     (conversation,), (engine_input,) = await renderer.render_chat_async(
+(APIServer pid=3502471)                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/base.py", line 1030, in render_chat_async
+(APIServer pid=3502471)     tok_prompts = await self.tokenize_prompts_async(dict_prompts, tok_params)
+(APIServer pid=3502471)                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/base.py", line 592, in tokenize_prompts_async
+(APIServer pid=3502471)     return await asyncio.gather(
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/base.py", line 585, in tokenize_prompt_async
+(APIServer pid=3502471)     return await self._tokenize_singleton_prompt_async(prompt, params)
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/base.py", line 518, in _tokenize_singleton_prompt_async
+(APIServer pid=3502471)     return params.apply_post_tokenization(self.tokenizer, prompt)  # type: ignore[arg-type]
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/params.py", line 455, in apply_post_tokenization
+(APIServer pid=3502471)     prompt["prompt_token_ids"] = self._validate_tokens(  # type: ignore[typeddict-unknown-key]
+(APIServer pid=3502471)                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/params.py", line 439, in _validate_tokens
+(APIServer pid=3502471)     tokens = validator(tokenizer, tokens)
+(APIServer pid=3502471)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/params.py", line 418, in _token_len_check
+(APIServer pid=3502471)     raise VLLMValidationError(
+(APIServer pid=3502471) vllm.exceptions.VLLMValidationError: This model's maximum context length is 40960 tokens. However, you requested 512 output tokens and your prompt contains at least 40449 input tokens, for a total of at least 40961 tokens. Please reduce the length of the input prompt or the number of requested output tokens. (parameter=input_tokens, value=40449)
+(APIServer pid=3502471) INFO 05-09 16:16:33 [loggers.py:271] Engine 000: Avg prompt throughput: 715.1 tokens/s, Avg generation throughput: 367.2 tokens/s, Running: 4 reqs, Waiting: 0 reqs, GPU KV cache usage: 16.4%, Prefix cache hit rate: 85.8%, External prefix cache hit rate: 44.7%
+(APIServer pid=3502471) INFO 05-09 16:16:33 [metrics.py:103] KV Transfer metrics: load_get_count=3, load_get_avg_ms=29.644, load_get_p90_ms=82.796, load_get_total_keys=274, load_get_total_bytes=2585788416, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=10, save_exists_avg_ms=1.106, save_exists_p90_ms=0.847, save_exists_total_keys=4754, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=7, save_put_avg_ms=13.574, save_put_p90_ms=38.4, save_put_total_keys=132, save_put_total_bytes=1245708288, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:16:43 [loggers.py:271] Engine 000: Avg prompt throughput: 909.8 tokens/s, Avg generation throughput: 396.3 tokens/s, Running: 4 reqs, Waiting: 0 reqs, GPU KV cache usage: 15.6%, Prefix cache hit rate: 85.5%, External prefix cache hit rate: 47.1%
+(APIServer pid=3502471) INFO 05-09 16:16:43 [metrics.py:103] KV Transfer metrics: load_get_count=5, load_get_avg_ms=31.193, load_get_p90_ms=57.69, load_get_total_keys=517, load_get_total_bytes=4879024128, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=12, save_exists_avg_ms=0.852, save_exists_p90_ms=0.838, save_exists_total_keys=5569, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=7, save_put_avg_ms=15.242, save_put_p90_ms=35.007, save_put_total_keys=147, save_put_total_bytes=1387266048, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:16:53 [loggers.py:271] Engine 000: Avg prompt throughput: 825.4 tokens/s, Avg generation throughput: 374.9 tokens/s, Running: 4 reqs, Waiting: 0 reqs, GPU KV cache usage: 15.5%, Prefix cache hit rate: 85.8%, External prefix cache hit rate: 47.6%
+(APIServer pid=3502471) INFO 05-09 16:16:53 [metrics.py:103] KV Transfer metrics: load_get_count=4, load_get_avg_ms=15.82, load_get_p90_ms=55.658, load_get_total_keys=209, load_get_total_bytes=1972371456, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=12, save_exists_avg_ms=0.594, save_exists_p90_ms=0.908, save_exists_total_keys=5616, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=8, save_put_avg_ms=14.516, save_put_p90_ms=35.529, save_put_total_keys=148, save_put_total_bytes=1396703232, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) ERROR:    Exception in ASGI application
+(APIServer pid=3502471) Traceback (most recent call last):
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 421, in run_asgi
+(APIServer pid=3502471)     result = await app(  # type: ignore[func-returns-value]
+(APIServer pid=3502471)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 56, in __call__
+(APIServer pid=3502471)     return await self.app(scope, receive, send)
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/applications.py", line 1159, in __call__
+(APIServer pid=3502471)     await super().__call__(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/applications.py", line 107, in __call__
+(APIServer pid=3502471)     await self.middleware_stack(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 186, in __call__
+(APIServer pid=3502471)     raise exc
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+(APIServer pid=3502471)     await self.app(scope, receive, _send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 87, in __call__
+(APIServer pid=3502471)     await self.app(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/prometheus_fastapi_instrumentator/middleware.py", line 177, in __call__
+(APIServer pid=3502471)     raise exc
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/prometheus_fastapi_instrumentator/middleware.py", line 175, in __call__
+(APIServer pid=3502471)     await self.app(scope, receive, send_wrapper)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+(APIServer pid=3502471)     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+(APIServer pid=3502471)     raise exc
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+(APIServer pid=3502471)     await app(scope, receive, sender)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+(APIServer pid=3502471)     await self.app(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/routing.py", line 716, in __call__
+(APIServer pid=3502471)     await self.middleware_stack(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/routing.py", line 736, in app
+(APIServer pid=3502471)     await route.handle(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/routing.py", line 290, in handle
+(APIServer pid=3502471)     await self.app(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 134, in app
+(APIServer pid=3502471)     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+(APIServer pid=3502471)     raise exc
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+(APIServer pid=3502471)     await app(scope, receive, sender)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 120, in app
+(APIServer pid=3502471)     response = await f(request)
+(APIServer pid=3502471)                ^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 674, in app
+(APIServer pid=3502471)     raw_response = await run_endpoint_function(
+(APIServer pid=3502471)                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 328, in run_endpoint_function
+(APIServer pid=3502471)     return await dependant.call(**values)
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/utils.py", line 95, in wrapper
+(APIServer pid=3502471)     return handler_task.result()
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/utils.py", line 116, in wrapper
+(APIServer pid=3502471)     return await func(*args, **kwargs)
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/openai/chat_completion/api_router.py", line 61, in create_chat_completion
+(APIServer pid=3502471)     generator = await handler.create_chat_completion(request, raw_request)
+(APIServer pid=3502471)                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/openai/chat_completion/serving.py", line 248, in create_chat_completion
+(APIServer pid=3502471)     result = await self.render_chat_request(request)
+(APIServer pid=3502471)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/openai/chat_completion/serving.py", line 224, in render_chat_request
+(APIServer pid=3502471)     return await self.openai_serving_render.render_chat(request)
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/serve/render/serving.py", line 249, in render_chat
+(APIServer pid=3502471)     conversation, engine_inputs = await self.preprocess_chat(
+(APIServer pid=3502471)                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/serve/render/serving.py", line 557, in preprocess_chat
+(APIServer pid=3502471)     (conversation,), (engine_input,) = await renderer.render_chat_async(
+(APIServer pid=3502471)                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/base.py", line 1030, in render_chat_async
+(APIServer pid=3502471)     tok_prompts = await self.tokenize_prompts_async(dict_prompts, tok_params)
+(APIServer pid=3502471)                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/base.py", line 592, in tokenize_prompts_async
+(APIServer pid=3502471)     return await asyncio.gather(
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/base.py", line 585, in tokenize_prompt_async
+(APIServer pid=3502471)     return await self._tokenize_singleton_prompt_async(prompt, params)
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/base.py", line 518, in _tokenize_singleton_prompt_async
+(APIServer pid=3502471)     return params.apply_post_tokenization(self.tokenizer, prompt)  # type: ignore[arg-type]
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/params.py", line 455, in apply_post_tokenization
+(APIServer pid=3502471)     prompt["prompt_token_ids"] = self._validate_tokens(  # type: ignore[typeddict-unknown-key]
+(APIServer pid=3502471)                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/params.py", line 439, in _validate_tokens
+(APIServer pid=3502471)     tokens = validator(tokenizer, tokens)
+(APIServer pid=3502471)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/params.py", line 418, in _token_len_check
+(APIServer pid=3502471)     raise VLLMValidationError(
+(APIServer pid=3502471) vllm.exceptions.VLLMValidationError: This model's maximum context length is 40960 tokens. However, you requested 512 output tokens and your prompt contains at least 40449 input tokens, for a total of at least 40961 tokens. Please reduce the length of the input prompt or the number of requested output tokens. (parameter=input_tokens, value=40449)
+(APIServer pid=3502471) INFO 05-09 16:17:03 [loggers.py:271] Engine 000: Avg prompt throughput: 679.7 tokens/s, Avg generation throughput: 368.7 tokens/s, Running: 4 reqs, Waiting: 0 reqs, GPU KV cache usage: 17.1%, Prefix cache hit rate: 86.2%, External prefix cache hit rate: 47.9%
+(APIServer pid=3502471) INFO 05-09 16:17:03 [metrics.py:103] KV Transfer metrics: load_get_count=3, load_get_avg_ms=15.299, load_get_p90_ms=39.748, load_get_total_keys=150, load_get_total_bytes=1415577600, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=9, save_exists_avg_ms=0.572, save_exists_p90_ms=0.87, save_exists_total_keys=4625, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=6, save_put_avg_ms=7.347, save_put_p90_ms=13.644, save_put_total_keys=60, save_put_total_bytes=566231040, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:17:13 [loggers.py:271] Engine 000: Avg prompt throughput: 668.0 tokens/s, Avg generation throughput: 368.2 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 21.5%, Prefix cache hit rate: 86.7%, External prefix cache hit rate: 48.0%
+(APIServer pid=3502471) INFO 05-09 16:17:13 [metrics.py:103] KV Transfer metrics: load_get_count=4, load_get_avg_ms=8.948, load_get_p90_ms=20.463, load_get_total_keys=116, load_get_total_bytes=1094713344, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=13, save_exists_avg_ms=0.59, save_exists_p90_ms=0.896, save_exists_total_keys=6793, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=9, save_put_avg_ms=12.961, save_put_p90_ms=43.673, save_put_total_keys=160, save_put_total_bytes=1509949440, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) ERROR:    Exception in ASGI application
+(APIServer pid=3502471) Traceback (most recent call last):
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 421, in run_asgi
+(APIServer pid=3502471)     result = await app(  # type: ignore[func-returns-value]
+(APIServer pid=3502471)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 56, in __call__
+(APIServer pid=3502471)     return await self.app(scope, receive, send)
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/applications.py", line 1159, in __call__
+(APIServer pid=3502471)     await super().__call__(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/applications.py", line 107, in __call__
+(APIServer pid=3502471)     await self.middleware_stack(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 186, in __call__
+(APIServer pid=3502471)     raise exc
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+(APIServer pid=3502471)     await self.app(scope, receive, _send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 87, in __call__
+(APIServer pid=3502471)     await self.app(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/prometheus_fastapi_instrumentator/middleware.py", line 177, in __call__
+(APIServer pid=3502471)     raise exc
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/prometheus_fastapi_instrumentator/middleware.py", line 175, in __call__
+(APIServer pid=3502471)     await self.app(scope, receive, send_wrapper)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+(APIServer pid=3502471)     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+(APIServer pid=3502471)     raise exc
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+(APIServer pid=3502471)     await app(scope, receive, sender)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+(APIServer pid=3502471)     await self.app(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/routing.py", line 716, in __call__
+(APIServer pid=3502471)     await self.middleware_stack(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/routing.py", line 736, in app
+(APIServer pid=3502471)     await route.handle(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/routing.py", line 290, in handle
+(APIServer pid=3502471)     await self.app(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 134, in app
+(APIServer pid=3502471)     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+(APIServer pid=3502471)     raise exc
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+(APIServer pid=3502471)     await app(scope, receive, sender)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 120, in app
+(APIServer pid=3502471)     response = await f(request)
+(APIServer pid=3502471)                ^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 674, in app
+(APIServer pid=3502471)     raw_response = await run_endpoint_function(
+(APIServer pid=3502471)                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 328, in run_endpoint_function
+(APIServer pid=3502471)     return await dependant.call(**values)
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/utils.py", line 95, in wrapper
+(APIServer pid=3502471)     return handler_task.result()
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/utils.py", line 116, in wrapper
+(APIServer pid=3502471)     return await func(*args, **kwargs)
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/openai/chat_completion/api_router.py", line 61, in create_chat_completion
+(APIServer pid=3502471)     generator = await handler.create_chat_completion(request, raw_request)
+(APIServer pid=3502471)                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/openai/chat_completion/serving.py", line 248, in create_chat_completion
+(APIServer pid=3502471)     result = await self.render_chat_request(request)
+(APIServer pid=3502471)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/openai/chat_completion/serving.py", line 224, in render_chat_request
+(APIServer pid=3502471)     return await self.openai_serving_render.render_chat(request)
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/serve/render/serving.py", line 249, in render_chat
+(APIServer pid=3502471)     conversation, engine_inputs = await self.preprocess_chat(
+(APIServer pid=3502471)                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/serve/render/serving.py", line 557, in preprocess_chat
+(APIServer pid=3502471)     (conversation,), (engine_input,) = await renderer.render_chat_async(
+(APIServer pid=3502471)                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/base.py", line 1030, in render_chat_async
+(APIServer pid=3502471)     tok_prompts = await self.tokenize_prompts_async(dict_prompts, tok_params)
+(APIServer pid=3502471)                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/base.py", line 592, in tokenize_prompts_async
+(APIServer pid=3502471)     return await asyncio.gather(
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/base.py", line 585, in tokenize_prompt_async
+(APIServer pid=3502471)     return await self._tokenize_singleton_prompt_async(prompt, params)
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/base.py", line 518, in _tokenize_singleton_prompt_async
+(APIServer pid=3502471)     return params.apply_post_tokenization(self.tokenizer, prompt)  # type: ignore[arg-type]
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/params.py", line 455, in apply_post_tokenization
+(APIServer pid=3502471)     prompt["prompt_token_ids"] = self._validate_tokens(  # type: ignore[typeddict-unknown-key]
+(APIServer pid=3502471)                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/params.py", line 439, in _validate_tokens
+(APIServer pid=3502471)     tokens = validator(tokenizer, tokens)
+(APIServer pid=3502471)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/params.py", line 418, in _token_len_check
+(APIServer pid=3502471)     raise VLLMValidationError(
+(APIServer pid=3502471) vllm.exceptions.VLLMValidationError: This model's maximum context length is 40960 tokens. However, you requested 512 output tokens and your prompt contains at least 40449 input tokens, for a total of at least 40961 tokens. Please reduce the length of the input prompt or the number of requested output tokens. (parameter=input_tokens, value=40449)
+(APIServer pid=3502471) INFO 05-09 16:17:23 [loggers.py:271] Engine 000: Avg prompt throughput: 1880.6 tokens/s, Avg generation throughput: 381.7 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 18.3%, Prefix cache hit rate: 86.5%, External prefix cache hit rate: 48.3%
+(APIServer pid=3502471) INFO 05-09 16:17:23 [metrics.py:103] KV Transfer metrics: load_get_count=2, load_get_avg_ms=50.914, load_get_p90_ms=100.674, load_get_total_keys=340, load_get_total_bytes=3208642560, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=10, save_exists_avg_ms=0.881, save_exists_p90_ms=0.937, save_exists_total_keys=4554, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=8, save_put_avg_ms=26.339, save_put_p90_ms=86.833, save_put_total_keys=299, save_put_total_bytes=2821718016, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:17:33 [loggers.py:271] Engine 000: Avg prompt throughput: 3151.9 tokens/s, Avg generation throughput: 389.2 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 11.6%, Prefix cache hit rate: 86.1%, External prefix cache hit rate: 47.2%
+(APIServer pid=3502471) INFO 05-09 16:17:33 [metrics.py:103] KV Transfer metrics: load_get_count=4, load_get_avg_ms=17.451, load_get_p90_ms=56.288, load_get_total_keys=220, load_get_total_bytes=2076180480, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=14, save_exists_avg_ms=0.458, save_exists_p90_ms=0.833, save_exists_total_keys=4969, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=10, save_put_avg_ms=34.539, save_put_p90_ms=86.081, save_put_total_keys=488, save_put_total_bytes=4605345792, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:17:43 [loggers.py:271] Engine 000: Avg prompt throughput: 1695.4 tokens/s, Avg generation throughput: 440.2 tokens/s, Running: 4 reqs, Waiting: 0 reqs, GPU KV cache usage: 10.5%, Prefix cache hit rate: 85.9%, External prefix cache hit rate: 47.2%
+(APIServer pid=3502471) INFO 05-09 16:17:43 [metrics.py:103] KV Transfer metrics: load_get_count=2, load_get_avg_ms=35.287, load_get_p90_ms=55.964, load_get_total_keys=234, load_get_total_bytes=2208301056, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=10, save_exists_avg_ms=1.007, save_exists_p90_ms=0.807, save_exists_total_keys=3120, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=8, save_put_avg_ms=27.782, save_put_p90_ms=46.874, save_put_total_keys=310, save_put_total_bytes=2925527040, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:17:53 [loggers.py:271] Engine 000: Avg prompt throughput: 1577.9 tokens/s, Avg generation throughput: 409.1 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 14.4%, Prefix cache hit rate: 85.6%, External prefix cache hit rate: 48.3%
+(APIServer pid=3502471) INFO 05-09 16:17:53 [metrics.py:103] KV Transfer metrics: load_get_count=4, load_get_avg_ms=36.555, load_get_p90_ms=79.571, load_get_total_keys=486, load_get_total_bytes=4586471424, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=13, save_exists_avg_ms=0.83, save_exists_p90_ms=0.792, save_exists_total_keys=4454, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=9, save_put_avg_ms=21.853, save_put_p90_ms=63.896, save_put_total_keys=275, save_put_total_bytes=2595225600, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:18:03 [loggers.py:271] Engine 000: Avg prompt throughput: 513.6 tokens/s, Avg generation throughput: 415.0 tokens/s, Running: 4 reqs, Waiting: 0 reqs, GPU KV cache usage: 14.6%, Prefix cache hit rate: 85.7%, External prefix cache hit rate: 49.6%
+(APIServer pid=3502471) INFO 05-09 16:18:03 [metrics.py:103] KV Transfer metrics: load_get_count=3, load_get_avg_ms=41.295, load_get_p90_ms=56.041, load_get_total_keys=414, load_get_total_bytes=3906994176, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=12, save_exists_avg_ms=0.925, save_exists_p90_ms=1.591, save_exists_total_keys=5286, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=9, save_put_avg_ms=8.202, save_put_p90_ms=18.431, save_put_total_keys=100, save_put_total_bytes=943718400, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:18:13 [loggers.py:271] Engine 000: Avg prompt throughput: 1615.3 tokens/s, Avg generation throughput: 366.5 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 17.2%, Prefix cache hit rate: 85.7%, External prefix cache hit rate: 49.5%
+(APIServer pid=3502471) INFO 05-09 16:18:13 [metrics.py:103] KV Transfer metrics: load_get_count=4, load_get_avg_ms=16.75, load_get_p90_ms=33.223, load_get_total_keys=222, load_get_total_bytes=2095054848, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=12, save_exists_avg_ms=0.741, save_exists_p90_ms=1.112, save_exists_total_keys=4941, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=8, save_put_avg_ms=25.28, save_put_p90_ms=71.88, save_put_total_keys=280, save_put_total_bytes=2642411520, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:18:23 [loggers.py:271] Engine 000: Avg prompt throughput: 3509.8 tokens/s, Avg generation throughput: 405.2 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 17.4%, Prefix cache hit rate: 85.4%, External prefix cache hit rate: 48.2%
+(APIServer pid=3502471) INFO 05-09 16:18:23 [metrics.py:103] KV Transfer metrics: load_get_count=4, load_get_avg_ms=11.852, load_get_p90_ms=36.575, load_get_total_keys=156, load_get_total_bytes=1472200704, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=13, save_exists_avg_ms=0.474, save_exists_p90_ms=0.768, save_exists_total_keys=5037, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=9, save_put_avg_ms=42.909, save_put_p90_ms=87.451, save_put_total_keys=553, save_put_total_bytes=5218762752, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) ERROR:    Exception in ASGI application
+(APIServer pid=3502471) Traceback (most recent call last):
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 421, in run_asgi
+(APIServer pid=3502471)     result = await app(  # type: ignore[func-returns-value]
+(APIServer pid=3502471)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 56, in __call__
+(APIServer pid=3502471)     return await self.app(scope, receive, send)
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/applications.py", line 1159, in __call__
+(APIServer pid=3502471)     await super().__call__(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/applications.py", line 107, in __call__
+(APIServer pid=3502471)     await self.middleware_stack(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 186, in __call__
+(APIServer pid=3502471)     raise exc
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+(APIServer pid=3502471)     await self.app(scope, receive, _send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 87, in __call__
+(APIServer pid=3502471)     await self.app(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/prometheus_fastapi_instrumentator/middleware.py", line 177, in __call__
+(APIServer pid=3502471)     raise exc
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/prometheus_fastapi_instrumentator/middleware.py", line 175, in __call__
+(APIServer pid=3502471)     await self.app(scope, receive, send_wrapper)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+(APIServer pid=3502471)     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+(APIServer pid=3502471)     raise exc
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+(APIServer pid=3502471)     await app(scope, receive, sender)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+(APIServer pid=3502471)     await self.app(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/routing.py", line 716, in __call__
+(APIServer pid=3502471)     await self.middleware_stack(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/routing.py", line 736, in app
+(APIServer pid=3502471)     await route.handle(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/routing.py", line 290, in handle
+(APIServer pid=3502471)     await self.app(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 134, in app
+(APIServer pid=3502471)     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+(APIServer pid=3502471)     raise exc
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+(APIServer pid=3502471)     await app(scope, receive, sender)
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 120, in app
+(APIServer pid=3502471)     response = await f(request)
+(APIServer pid=3502471)                ^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 674, in app
+(APIServer pid=3502471)     raw_response = await run_endpoint_function(
+(APIServer pid=3502471)                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 328, in run_endpoint_function
+(APIServer pid=3502471)     return await dependant.call(**values)
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/utils.py", line 95, in wrapper
+(APIServer pid=3502471)     return handler_task.result()
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/utils.py", line 116, in wrapper
+(APIServer pid=3502471)     return await func(*args, **kwargs)
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/openai/chat_completion/api_router.py", line 61, in create_chat_completion
+(APIServer pid=3502471)     generator = await handler.create_chat_completion(request, raw_request)
+(APIServer pid=3502471)                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/openai/chat_completion/serving.py", line 248, in create_chat_completion
+(APIServer pid=3502471)     result = await self.render_chat_request(request)
+(APIServer pid=3502471)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/openai/chat_completion/serving.py", line 224, in render_chat_request
+(APIServer pid=3502471)     return await self.openai_serving_render.render_chat(request)
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/serve/render/serving.py", line 249, in render_chat
+(APIServer pid=3502471)     conversation, engine_inputs = await self.preprocess_chat(
+(APIServer pid=3502471)                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/entrypoints/serve/render/serving.py", line 557, in preprocess_chat
+(APIServer pid=3502471)     (conversation,), (engine_input,) = await renderer.render_chat_async(
+(APIServer pid=3502471)                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/base.py", line 1030, in render_chat_async
+(APIServer pid=3502471)     tok_prompts = await self.tokenize_prompts_async(dict_prompts, tok_params)
+(APIServer pid=3502471)                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/base.py", line 592, in tokenize_prompts_async
+(APIServer pid=3502471)     return await asyncio.gather(
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/base.py", line 585, in tokenize_prompt_async
+(APIServer pid=3502471)     return await self._tokenize_singleton_prompt_async(prompt, params)
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/base.py", line 518, in _tokenize_singleton_prompt_async
+(APIServer pid=3502471)     return params.apply_post_tokenization(self.tokenizer, prompt)  # type: ignore[arg-type]
+(APIServer pid=3502471)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/params.py", line 455, in apply_post_tokenization
+(APIServer pid=3502471)     prompt["prompt_token_ids"] = self._validate_tokens(  # type: ignore[typeddict-unknown-key]
+(APIServer pid=3502471)                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/params.py", line 439, in _validate_tokens
+(APIServer pid=3502471)     tokens = validator(tokenizer, tokens)
+(APIServer pid=3502471)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=3502471)   File "/home/lychee/mycode/vllm_mooncake/vllm/vllm/renderers/params.py", line 418, in _token_len_check
+(APIServer pid=3502471)     raise VLLMValidationError(
+(APIServer pid=3502471) vllm.exceptions.VLLMValidationError: This model's maximum context length is 40960 tokens. However, you requested 512 output tokens and your prompt contains at least 40449 input tokens, for a total of at least 40961 tokens. Please reduce the length of the input prompt or the number of requested output tokens. (parameter=input_tokens, value=40449)
+(APIServer pid=3502471) INFO 05-09 16:18:33 [loggers.py:271] Engine 000: Avg prompt throughput: 2099.1 tokens/s, Avg generation throughput: 365.4 tokens/s, Running: 4 reqs, Waiting: 0 reqs, GPU KV cache usage: 16.3%, Prefix cache hit rate: 85.6%, External prefix cache hit rate: 47.2%
+(APIServer pid=3502471) INFO 05-09 16:18:33 [metrics.py:103] KV Transfer metrics: load_get_count=1, load_get_avg_ms=3.173, load_get_p90_ms=3.173, load_get_total_keys=10, load_get_total_bytes=94371840, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=9, save_exists_avg_ms=0.661, save_exists_p90_ms=0.848, save_exists_total_keys=4240, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=8, save_put_avg_ms=34.065, save_put_p90_ms=80.94, save_put_total_keys=371, save_put_total_bytes=3501195264, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:18:43 [loggers.py:271] Engine 000: Avg prompt throughput: 1343.3 tokens/s, Avg generation throughput: 366.9 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 20.5%, Prefix cache hit rate: 85.7%, External prefix cache hit rate: 47.1%
+(APIServer pid=3502471) INFO 05-09 16:18:43 [metrics.py:103] KV Transfer metrics: load_get_count=2, load_get_avg_ms=27.33, load_get_p90_ms=34.744, load_get_total_keys=180, load_get_total_bytes=1698693120, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=9, save_exists_avg_ms=0.915, save_exists_p90_ms=3.205, save_exists_total_keys=4310, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=7, save_put_avg_ms=23.898, save_put_p90_ms=80.868, save_put_total_keys=230, save_put_total_bytes=2170552320, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:18:53 [loggers.py:271] Engine 000: Avg prompt throughput: 1305.0 tokens/s, Avg generation throughput: 357.9 tokens/s, Running: 4 reqs, Waiting: 0 reqs, GPU KV cache usage: 15.9%, Prefix cache hit rate: 85.7%, External prefix cache hit rate: 47.6%
+(APIServer pid=3502471) INFO 05-09 16:18:53 [metrics.py:103] KV Transfer metrics: load_get_count=3, load_get_avg_ms=35.145, load_get_p90_ms=90.042, load_get_total_keys=328, load_get_total_bytes=3095396352, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=10, save_exists_avg_ms=0.599, save_exists_p90_ms=0.775, save_exists_total_keys=4749, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=7, save_put_avg_ms=22.099, save_put_p90_ms=54.255, save_put_total_keys=217, save_put_total_bytes=2047868928, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:19:03 [loggers.py:271] Engine 000: Avg prompt throughput: 379.3 tokens/s, Avg generation throughput: 365.9 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 22.3%, Prefix cache hit rate: 86.1%, External prefix cache hit rate: 47.5%
+(APIServer pid=3502471) INFO 05-09 16:19:03 [metrics.py:103] KV Transfer metrics: load_get_count=1, load_get_avg_ms=2.122, load_get_p90_ms=2.122, load_get_total_keys=6, load_get_total_bytes=56623104, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=8, save_exists_avg_ms=0.764, save_exists_p90_ms=0.927, save_exists_total_keys=4342, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=7, save_put_avg_ms=8.342, save_put_p90_ms=11.63, save_put_total_keys=79, save_put_total_bytes=745537536, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:19:13 [loggers.py:271] Engine 000: Avg prompt throughput: 3651.0 tokens/s, Avg generation throughput: 359.1 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 19.0%, Prefix cache hit rate: 85.8%, External prefix cache hit rate: 47.1%
+(APIServer pid=3502471) INFO 05-09 16:19:13 [metrics.py:103] KV Transfer metrics: load_get_count=4, load_get_avg_ms=30.57, load_get_p90_ms=89.965, load_get_total_keys=403, load_get_total_bytes=3803185152, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=15, save_exists_avg_ms=0.579, save_exists_p90_ms=0.793, save_exists_total_keys=6252, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=11, save_put_avg_ms=36.144, save_put_p90_ms=87.008, save_put_total_keys=564, save_put_total_bytes=5322571776, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:19:23 [loggers.py:271] Engine 000: Avg prompt throughput: 3070.5 tokens/s, Avg generation throughput: 425.6 tokens/s, Running: 7 reqs, Waiting: 0 reqs, GPU KV cache usage: 21.4%, Prefix cache hit rate: 85.0%, External prefix cache hit rate: 48.5%
+(APIServer pid=3502471) INFO 05-09 16:19:23 [metrics.py:103] KV Transfer metrics: load_get_count=5, load_get_avg_ms=55.768, load_get_p90_ms=104.541, load_get_total_keys=916, load_get_total_bytes=8644460544, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=14, save_exists_avg_ms=1.561, save_exists_p90_ms=6.543, save_exists_total_keys=4693, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=9, save_put_avg_ms=38.017, save_put_p90_ms=86.243, save_put_total_keys=485, save_put_total_bytes=4577034240, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:19:33 [loggers.py:271] Engine 000: Avg prompt throughput: 2162.6 tokens/s, Avg generation throughput: 426.9 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 18.5%, Prefix cache hit rate: 84.9%, External prefix cache hit rate: 48.2%
+(APIServer pid=3502471) INFO 05-09 16:19:33 [metrics.py:103] KV Transfer metrics: load_get_count=3, load_get_avg_ms=20.693, load_get_p90_ms=44.309, load_get_total_keys=205, load_get_total_bytes=1934622720, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=11, save_exists_avg_ms=0.999, save_exists_p90_ms=1.284, save_exists_total_keys=4884, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=8, save_put_avg_ms=33.7, save_put_p90_ms=72.026, save_put_total_keys=375, save_put_total_bytes=3538944000, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:19:43 [loggers.py:271] Engine 000: Avg prompt throughput: 743.6 tokens/s, Avg generation throughput: 393.7 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 18.5%, Prefix cache hit rate: 85.2%, External prefix cache hit rate: 48.2%
+(APIServer pid=3502471) INFO 05-09 16:19:43 [metrics.py:103] KV Transfer metrics: load_get_count=3, load_get_avg_ms=9.181, load_get_p90_ms=19.357, load_get_total_keys=89, load_get_total_bytes=839909376, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=11, save_exists_avg_ms=0.68, save_exists_p90_ms=0.93, save_exists_total_keys=4681, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=8, save_put_avg_ms=11.88, save_put_p90_ms=23.75, save_put_total_keys=127, save_put_total_bytes=1198522368, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:19:53 [loggers.py:271] Engine 000: Avg prompt throughput: 2189.7 tokens/s, Avg generation throughput: 390.2 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 19.2%, Prefix cache hit rate: 85.2%, External prefix cache hit rate: 47.5%
+(APIServer pid=3502471) INFO 05-09 16:19:53 [metrics.py:103] KV Transfer metrics: load_get_count=3, load_get_avg_ms=7.763, load_get_p90_ms=12.509, load_get_total_keys=72, load_get_total_bytes=679477248, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=11, save_exists_avg_ms=0.632, save_exists_p90_ms=0.88, save_exists_total_keys=4578, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=8, save_put_avg_ms=30.505, save_put_p90_ms=86.687, save_put_total_keys=347, save_put_total_bytes=3274702848, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:20:03 [loggers.py:271] Engine 000: Avg prompt throughput: 1339.7 tokens/s, Avg generation throughput: 377.7 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 19.3%, Prefix cache hit rate: 85.4%, External prefix cache hit rate: 47.2%
+(APIServer pid=3502471) INFO 05-09 16:20:03 [metrics.py:103] KV Transfer metrics: load_get_count=4, load_get_avg_ms=5.065, load_get_p90_ms=16.658, load_get_total_keys=64, load_get_total_bytes=603979776, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=12, save_exists_avg_ms=0.727, save_exists_p90_ms=0.967, save_exists_total_keys=5489, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=8, save_put_avg_ms=19.572, save_put_p90_ms=39.346, save_put_total_keys=214, save_put_total_bytes=2019557376, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:20:13 [loggers.py:271] Engine 000: Avg prompt throughput: 1396.7 tokens/s, Avg generation throughput: 394.7 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 16.4%, Prefix cache hit rate: 85.2%, External prefix cache hit rate: 48.1%
+(APIServer pid=3502471) INFO 05-09 16:20:13 [metrics.py:103] KV Transfer metrics: load_get_count=7, load_get_avg_ms=23.88, load_get_p90_ms=89.395, load_get_total_keys=534, load_get_total_bytes=5039456256, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=14, save_exists_avg_ms=1.114, save_exists_p90_ms=4.496, save_exists_total_keys=5469, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=7, save_put_avg_ms=22.001, save_put_p90_ms=62.185, save_put_total_keys=215, save_put_total_bytes=2028994560, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:20:23 [loggers.py:271] Engine 000: Avg prompt throughput: 1126.7 tokens/s, Avg generation throughput: 392.3 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 16.7%, Prefix cache hit rate: 85.3%, External prefix cache hit rate: 47.2%
+(APIServer pid=3502471) INFO 05-09 16:20:23 [metrics.py:103] KV Transfer metrics: save_exists_count=8, save_exists_avg_ms=0.802, save_exists_p90_ms=1.048, save_exists_total_keys=3741, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=8, save_put_avg_ms=18.123, save_put_p90_ms=50.321, save_put_total_keys=202, save_put_total_bytes=1906311168, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:20:33 [loggers.py:271] Engine 000: Avg prompt throughput: 2963.1 tokens/s, Avg generation throughput: 391.9 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 17.4%, Prefix cache hit rate: 85.4%, External prefix cache hit rate: 46.9%
+(APIServer pid=3502471) INFO 05-09 16:20:33 [metrics.py:103] KV Transfer metrics: load_get_count=3, load_get_avg_ms=10.859, load_get_p90_ms=13.569, load_get_total_keys=106, load_get_total_bytes=1000341504, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=13, save_exists_avg_ms=0.542, save_exists_p90_ms=0.934, save_exists_total_keys=4782, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=10, save_put_avg_ms=33.005, save_put_p90_ms=85.932, save_put_total_keys=474, save_put_total_bytes=4473225216, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:20:43 [loggers.py:271] Engine 000: Avg prompt throughput: 3100.5 tokens/s, Avg generation throughput: 376.2 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 16.2%, Prefix cache hit rate: 85.2%, External prefix cache hit rate: 46.4%
+(APIServer pid=3502471) INFO 05-09 16:20:43 [metrics.py:103] KV Transfer metrics: load_get_count=2, load_get_avg_ms=33.266, load_get_p90_ms=46.201, load_get_total_keys=218, load_get_total_bytes=2057306112, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=12, save_exists_avg_ms=0.861, save_exists_p90_ms=0.949, save_exists_total_keys=4450, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=10, save_put_avg_ms=34.659, save_put_p90_ms=86.111, save_put_total_keys=498, save_put_total_bytes=4699717632, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:20:53 [loggers.py:271] Engine 000: Avg prompt throughput: 3606.5 tokens/s, Avg generation throughput: 405.0 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 16.6%, Prefix cache hit rate: 84.7%, External prefix cache hit rate: 46.6%
+(APIServer pid=3502471) INFO 05-09 16:20:53 [metrics.py:103] KV Transfer metrics: load_get_count=5, load_get_avg_ms=35.77, load_get_p90_ms=78.482, load_get_total_keys=591, load_get_total_bytes=5577375744, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=14, save_exists_avg_ms=0.933, save_exists_p90_ms=2.333, save_exists_total_keys=5056, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=9, save_put_avg_ms=45.348, save_put_p90_ms=85.389, save_put_total_keys=577, save_put_total_bytes=5445255168, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:21:03 [loggers.py:271] Engine 000: Avg prompt throughput: 974.6 tokens/s, Avg generation throughput: 428.3 tokens/s, Running: 4 reqs, Waiting: 0 reqs, GPU KV cache usage: 15.1%, Prefix cache hit rate: 84.7%, External prefix cache hit rate: 47.0%
+(APIServer pid=3502471) INFO 05-09 16:21:03 [metrics.py:103] KV Transfer metrics: load_get_count=3, load_get_avg_ms=35.476, load_get_p90_ms=61.882, load_get_total_keys=315, load_get_total_bytes=2972712960, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=11, save_exists_avg_ms=1.145, save_exists_p90_ms=2.026, save_exists_total_keys=4187, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=8, save_put_avg_ms=16.172, save_put_p90_ms=47.611, save_put_total_keys=179, save_put_total_bytes=1689255936, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:21:13 [loggers.py:271] Engine 000: Avg prompt throughput: 1512.1 tokens/s, Avg generation throughput: 355.9 tokens/s, Running: 6 reqs, Waiting: 0 reqs, GPU KV cache usage: 24.0%, Prefix cache hit rate: 84.8%, External prefix cache hit rate: 47.2%
+(APIServer pid=3502471) INFO 05-09 16:21:13 [metrics.py:103] KV Transfer metrics: load_get_count=6, load_get_avg_ms=16.307, load_get_p90_ms=35.29, load_get_total_keys=315, load_get_total_bytes=2972712960, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=14, save_exists_avg_ms=0.754, save_exists_p90_ms=1.765, save_exists_total_keys=6714, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=8, save_put_avg_ms=21.173, save_put_p90_ms=37.605, save_put_total_keys=232, save_put_total_bytes=2189426688, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:21:23 [loggers.py:271] Engine 000: Avg prompt throughput: 2195.3 tokens/s, Avg generation throughput: 372.1 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 18.8%, Prefix cache hit rate: 84.9%, External prefix cache hit rate: 46.6%
+(APIServer pid=3502471) INFO 05-09 16:21:23 [metrics.py:103] KV Transfer metrics: load_get_count=1, load_get_avg_ms=6.075, load_get_p90_ms=6.075, load_get_total_keys=19, load_get_total_bytes=179306496, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=9, save_exists_avg_ms=0.604, save_exists_p90_ms=0.864, save_exists_total_keys=4062, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=8, save_put_avg_ms=32.044, save_put_p90_ms=86.685, save_put_total_keys=364, save_put_total_bytes=3435134976, save_put_failed_keys=0, save_put_error_count=0
+(APIServer pid=3502471) INFO 05-09 16:21:33 [loggers.py:271] Engine 000: Avg prompt throughput: 392.7 tokens/s, Avg generation throughput: 229.2 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 84.8%, External prefix cache hit rate: 46.9%
+(APIServer pid=3502471) INFO 05-09 16:21:33 [metrics.py:103] KV Transfer metrics: load_get_count=1, load_get_avg_ms=56.117, load_get_p90_ms=56.117, load_get_total_keys=185, load_get_total_bytes=1745879040, load_get_failed_keys=0, load_get_error_count=0, save_exists_count=3, save_exists_avg_ms=0.385, save_exists_p90_ms=0.751, save_exists_total_keys=908, save_exists_total_bytes=0, save_exists_failed_keys=0, save_exists_error_count=0, save_put_count=2, save_put_avg_ms=21.576, save_put_p90_ms=37.953, save_put_total_keys=60, save_put_total_bytes=566231040, save_put_failed_keys=0, save_put_error_count=0
+(EngineCore pid=3502989) INFO 05-09 16:21:36 [core.py:1238] Shutdown initiated (timeout=0)
+(EngineCore pid=3502989) INFO 05-09 16:21:36 [core.py:1261] Shutdown complete
+(APIServer pid=3502471) INFO:     Shutting down
+(APIServer pid=3502471) INFO:     Waiting for application shutdown.
+(APIServer pid=3502471) INFO:     Application shutdown complete.
+(APIServer pid=3502471) INFO:     Finished server process [3502471]
+[rank0]:[W509 16:21:37.049519633 ProcessGroupNCCL.cpp:1575] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+I0509 16:21:37.806257 3502989 real_client.cpp:405] Cleaning up DistributedObjectStore instance
+E0509 16:21:37.808300 3502989 transfer_metadata_plugin.cpp:338] PUT http://127.0.0.1:9090/metadata?key=mooncake%2Fram%2F10.119.195.75%3A14017 curl: Failed initialization err: 
+E0509 16:21:37.808315 3502989 transfer_metadata.cpp:459] Failed to register segment descriptor, name 10.119.195.75:14017 protocol rdma
+W0509 16:21:37.808341 3502989 real_client.cpp:982] Failed to unregister client local buffer on tear down: INVALID_PARAMS
+E0509 16:21:38.232053 3502989 transfer_metadata_plugin.cpp:338] PUT http://127.0.0.1:9090/metadata?key=mooncake%2Fram%2F10.119.195.75%3A14017 curl: Failed initialization err: 
+E0509 16:21:38.232065 3502989 transfer_metadata.cpp:459] Failed to register segment descriptor, name 10.119.195.75:14017 protocol rdma
+E0509 16:21:38.232086 3502989 client_service.cpp:2179] Failed to unregister transfer buffer with transfer engine ret is -200
+E0509 16:21:38.232089 3502989 client_service.cpp:115] Failed to unmount segment: INTERNAL_ERROR
+E0509 16:21:38.232577 3502989 transfer_metadata_plugin.cpp:373] DELETE http://127.0.0.1:9090/metadata?key=mooncake%2Frpc_meta%2F10.119.195.75%3A14017 curl: Failed initialization err: 
+E0509 16:21:38.232581 3502989 transfer_metadata.cpp:1130] Failed to remove location of 10.119.195.75:14017
+E0509 16:21:38.232664 3502989 transfer_metadata_plugin.cpp:373] DELETE http://127.0.0.1:9090/metadata?key=mooncake%2Fram%2F10.119.195.75%3A14017 curl: Failed initialization err: 
+E0509 16:21:38.232667 3502989 transfer_metadata.cpp:482] Failed to unregister segment descriptor, name 10.119.195.75:14017
