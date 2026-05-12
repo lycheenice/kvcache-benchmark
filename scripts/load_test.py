@@ -225,14 +225,15 @@ async def send_request(
     timeout: int,
     save_content: bool,
     api_key: str | None,
+    stream: bool = False,
 ) -> RequestMetric:
-    """Send a non-streaming chat completion request."""
+    """Send a chat completion request (streaming or non-streaming)."""
     url = f"{endpoint.rstrip('/')}/chat/completions"
     payload = {
         "model": model,
         "messages": messages,
         "max_tokens": max_tokens,
-        "stream": False,
+        "stream": stream,
     }
     headers = {}
     if api_key:
@@ -242,11 +243,43 @@ async def send_request(
 
     try:
         timeout_obj = aiohttp.ClientTimeout(total=timeout)
-        async with session.post(url, json=payload, headers=headers, timeout=timeout_obj) as resp:
-            body = await resp.json()
-            elapsed = (time.monotonic() - t_start) * 1000
 
+        if not stream:
+            # --- Non-streaming (existing path) ---
+            async with session.post(url, json=payload, headers=headers, timeout=timeout_obj) as resp:
+                body = await resp.json()
+                elapsed = (time.monotonic() - t_start) * 1000
+
+                if resp.status != 200:
+                    err = body.get("error", {}).get("message", str(body)[:200])
+                    return RequestMetric(
+                        trial_idx=-1, turn_idx=-1, status="error",
+                        latency_ms=elapsed, ttft_ms=0,
+                        prompt_tokens=0, completion_tokens=0, cached_tokens=0,
+                        error_msg=f"HTTP {resp.status}: {err}",
+                        input_messages=messages if save_content else None,
+                    )
+
+                usage = body.get("usage", {})
+                output = body.get("choices", [{}])[0].get("message", {}).get("content", "")
+
+                return RequestMetric(
+                    trial_idx=-1, turn_idx=-1,
+                    status="success",
+                    latency_ms=elapsed,
+                    ttft_ms=0,
+                    prompt_tokens=usage.get("prompt_tokens", 0),
+                    completion_tokens=usage.get("completion_tokens", 0),
+                    cached_tokens=usage.get("prompt_tokens_details", {}).get("cached_tokens", 0),
+                    input_messages=messages if save_content else None,
+                    output_content=output if save_content else "",
+                )
+
+        # --- Streaming path ---
+        async with session.post(url, json=payload, headers=headers, timeout=timeout_obj) as resp:
             if resp.status != 200:
+                body = await resp.json()
+                elapsed = (time.monotonic() - t_start) * 1000
                 err = body.get("error", {}).get("message", str(body)[:200])
                 return RequestMetric(
                     trial_idx=-1, turn_idx=-1, status="error",
@@ -256,19 +289,65 @@ async def send_request(
                     input_messages=messages if save_content else None,
                 )
 
-            usage = body.get("usage", {})
-            output = body.get("choices", [{}])[0].get("message", {}).get("content", "")
+            ttft_ms = 0.0
+            output_content = ""
+            prompt_tokens = 0
+            completion_tokens = 0
+            cached_tokens = 0
+            line_buffer = ""
+
+            while True:
+                chunk = await resp.content.readany()
+                if not chunk:
+                    break
+                if ttft_ms == 0.0:
+                    ttft_ms = (time.monotonic() - t_start) * 1000
+
+                line_buffer += chunk.decode("utf-8")
+                while "\n" in line_buffer:
+                    line, line_buffer = line_buffer.split("\n", 1)
+                    line = line.strip()
+                    if not line or line.startswith(":"):
+                        continue
+                    if line == "data: [DONE]":
+                        break
+                    if not line.startswith("data: "):
+                        continue
+                    data_str = line[6:]
+                    try:
+                        data = json.loads(data_str)
+                    except json.JSONDecodeError:
+                        continue
+
+                    choices = data.get("choices", [])
+                    if choices:
+                        delta = choices[0].get("delta", {})
+                        content = delta.get("content", "")
+                        if content:
+                            output_content += content
+
+                    usage = data.get("usage")
+                    if usage:
+                        prompt_tokens = usage.get("prompt_tokens", 0)
+                        completion_tokens = usage.get("completion_tokens", 0)
+                        cached_tokens = usage.get("prompt_tokens_details", {}).get("cached_tokens", 0)
+
+            elapsed = (time.monotonic() - t_start) * 1000
+
+            # Fallback: estimate completion_tokens from content if server didn't report
+            if completion_tokens == 0 and output_content:
+                completion_tokens = len(output_content) // 4
 
             return RequestMetric(
                 trial_idx=-1, turn_idx=-1,
                 status="success",
                 latency_ms=elapsed,
-                ttft_ms=0,
-                prompt_tokens=usage.get("prompt_tokens", 0),
-                completion_tokens=usage.get("completion_tokens", 0),
-                cached_tokens=usage.get("prompt_tokens_details", {}).get("cached_tokens", 0),
+                ttft_ms=ttft_ms,
+                prompt_tokens=prompt_tokens,
+                completion_tokens=completion_tokens,
+                cached_tokens=cached_tokens,
                 input_messages=messages if save_content else None,
-                output_content=output if save_content else "",
+                output_content=output_content if save_content else "",
             )
 
     except asyncio.TimeoutError:
@@ -314,6 +393,7 @@ async def run_trial(
     save_content: bool,
     api_key: str | None,
     live_context: bool,
+    stream: bool,
     metrics: MetricsAccumulator,
     pbar: tqdm | None,
     verbose: bool,
@@ -349,7 +429,7 @@ async def run_trial(
 
             metric = await send_request(
                 session, endpoint, model, list(history),
-                max_tokens, timeout, save_content, api_key,
+                max_tokens, timeout, save_content, api_key, stream,
             )
 
             metric.trial_idx = trial_idx
@@ -396,6 +476,7 @@ async def run(
     save_content: bool,
     api_key: str | None,
     live_context: bool,
+    stream: bool,
     prom_url: str | None,
     verbose: bool,
 ) -> MetricsAccumulator:
@@ -408,6 +489,7 @@ async def run(
     print(f"Model:     {model}")
     print(f"Concurrency: {concurrency} (trial-level)  "
           f"Max tokens/req: {max_tokens}  Timeout: {timeout}s")
+    print(f"Streaming:  {'on' if stream else 'off'}")
     if save_content:
         print(f"Content:   saving input messages + output text")
     if live_context:
@@ -436,7 +518,7 @@ async def run(
         tasks = [
             run_trial(session, i, msgs, sem, endpoint, model,
                       max_tokens, timeout, save_content, api_key,
-                      live_context, metrics, pbar, verbose)
+                      live_context, stream, metrics, pbar, verbose)
             for i, msgs in enumerate(trials)
         ]
         await asyncio.gather(*tasks, return_exceptions=True)
@@ -527,6 +609,36 @@ def print_report(metrics: MetricsAccumulator):
         print(f"  --- Latency (ms) ---")
         print(f"  E2E:  mean={lat_p['mean']:,.0f}  P50={lat_p['p50']:,.0f}  "
               f"P90={lat_p['p90']:,.0f}  P99={lat_p['p99']:,.0f}")
+
+        # TTFT (only meaningful in streaming mode)
+        if any(r.ttft_ms > 0 for r in success):
+            ttft_values = [r.ttft_ms for r in success]
+            ttft_p = metrics.percentiles(ttft_values)
+            print()
+            print(f"  --- TTFT (ms) ---")
+            print(f"  TTFT: mean={ttft_p['mean']:,.0f}  P50={ttft_p['p50']:,.0f}  "
+                  f"P90={ttft_p['p90']:,.0f}  P99={ttft_p['p99']:,.0f}")
+
+        # TPOT (time per output token): computed from all successful requests
+        tpot_values: list[float] = []
+        for r in success:
+            if r.completion_tokens > 0:
+                if r.ttft_ms > 0:
+                    # Streaming: exclude TTFT from generation time
+                    gen_ms = r.latency_ms - r.ttft_ms
+                    n_tokens = max(r.completion_tokens - 1, 1)
+                else:
+                    # Non-streaming: total latency / completion tokens
+                    gen_ms = r.latency_ms
+                    n_tokens = r.completion_tokens
+                tpot_values.append(gen_ms / n_tokens)
+        if tpot_values:
+            tpot_p = metrics.percentiles(tpot_values)
+            print()
+            print(f"  --- TPOT (ms/tok) ---")
+            print(f"  TPOT: mean={tpot_p['mean']:,.1f}  P50={tpot_p['p50']:,.1f}  "
+                  f"P90={tpot_p['p90']:,.1f}  P99={tpot_p['p99']:,.1f}")
+
         print(f"  Completion tokens:  {total_completion:,.0f} ({tok_per_sec:,.0f} tok/s)")
         print("=" * 72)
 
@@ -569,6 +681,15 @@ def save_results(metrics: MetricsAccumulator, path: str, save_content: bool):
             "cache_hit_rate": r.cache_hit_rate,
             "error_msg": r.error_msg,
         }
+        # TPOT computed per-request
+        if r.completion_tokens > 0:
+            if r.ttft_ms > 0:
+                gen_ms = r.latency_ms - r.ttft_ms
+                n_tokens = max(r.completion_tokens - 1, 1)
+            else:
+                gen_ms = r.latency_ms
+                n_tokens = r.completion_tokens
+            rec["tpot_ms"] = gen_ms / n_tokens
         if save_content and r.input_messages:
             rec["input_messages"] = r.input_messages
             rec["output_content"] = r.output_content
@@ -684,6 +805,11 @@ Examples:
              "instead of the trace's placeholder. This matches real agent "
              "behavior and gives realistic KV cache reuse within a trial.",
     )
+    parser.add_argument(
+        "--stream", action="store_true",
+        help="Use streaming requests (SSE) to measure TTFT and TPOT. "
+             "Non-streaming by default.",
+    )
 
     args = parser.parse_args()
 
@@ -706,6 +832,7 @@ Examples:
         save_content=args.save_content,
         api_key=api_key,
         live_context=args.live_context,
+        stream=args.stream,
         prom_url=args.prometheus,
         verbose=args.verbose,
     ))
